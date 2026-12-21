@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en" class="manual-body">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>interPhace manual</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./template.css">
+  </head>
+  <body class="manual-body">
+    <main id="contents" class="manual">
+      <h1>interPhace manual</h1>
+      <nav aria-label="Manual contents">
+        <div><strong>Start here</strong>
+          <a class="color-ip-white" href="#start">First sound</a>
+          <a class="color-ip-white" href="#shared">Controls &amp; navigation</a>
+          <a class="color-ip-white" href="#save">Snapshots &amp; resets</a>
+          <a class="color-ip-white" href="#play">Playback &amp; mixer</a>
+          <a class="color-ip-white" href="#trouble">Quick checks</a>
+        </div>
+        <div><strong>Project</strong>
+          <a class="color-ip-white" href="#ip">iP · Project</a>
+          <a class="color-ip-white" href="#files">iP B4 · Project files</a>
+          <a class="color-ip-white" href="#wav">WAV construction kits</a>
+        </div>
+        <div><strong>Synth</strong>
+          <a class="color-sp-fm-blue" href="#sp">sP · Synth</a>
+          <a class="color-sp-fm-blue" href="#env">sP B4 · Envelopes</a>
+          <a class="color-sp-fm-blue" href="#fx">sP B2 · Effects</a>
+          <a class="color-sp-fm-blue" href="#route">sP B2 · Routing</a>
+          <a class="color-sp-fm-blue" href="#detail">Delay &amp; Convolution</a>
+          <a class="color-sp-fm-blue" href="#eq">sP B3 · EQ</a>
+        </div>
+        <div><strong>Melody and rhythm</strong>
+          <a class="color-ap-orange" href="#ap">aP · Melody &amp; arp</a>
+          <a class="color-ap-orange" href="#gates">aP B3 · Performance and gates</a>
+          <a class="color-dp-kick-red" href="#dp">dP · Drums</a>
+        </div>
+        <div><strong>Atmosphere</strong>
+          <a class="color-np-purple" href="#np">nP · Noise</a>
+          <a class="color-dnp-mint" href="#dnp">dnP · Drone</a>
+          <a class="color-dnp-mint" href="#beds">Noise &amp; drone together</a>
+        </div>
+      </nav>
+
+      <section id="start" class="color-ip-white">
+        <h2>First sound</h2>
+        <dl>
+          <dt>A one-bar melody</dt>
+          <dd>Tap the sixth bottom button (B6) to find the Phace names. Tap aP, then B6. Set Loop Length to 1 bar and turn Arp Tone on. Tap aP to return.</dd>
+          <dt>Place four notes</dt>
+          <dd>Open B2 and tap the title to select Melody. Tap steps 1, 5, 9 and 13 in the first column of the lower grid. Choose degrees 1, 3, 5 and 2. Press Play.</dd>
+          <dt>Hear your patch</dt>
+          <dd>Turn Arp Tone off on aP B6. The same notes now play the selected FM or Pretty patch. To add drums, enter hits on dP B1. Stop and press Play on iP B2 to hear the mix.</dd>
+          <dt>Keep it</dt>
+          <dd>On iP B4, select Melody under Audio. Hold Export until the fill finishes and release. Your ZIP contains the editable project and the melody WAVs. <a href="#files">More export options</a></dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="shared" class="color-ip-white">
+        <h2>Controls &amp; navigation</h2>
+        <dl>
+          <dt>Find a page</dt>
+          <dd>B1–B6 mean the six bottom buttons from left to right. P1, P2 and so on are pages inside a bank. Tap an active bank again to cycle its pages. For example, sP B3 P2 is the first adjustable EQ band.</dd>
+          <dt>Switch Phaces</dt>
+          <dd>Tap B6 on a working page to open that Phace’s settings. Tap a name along the bottom to resume its working page, including the one you just left. On the opening screen, choose a name directly.</dd>
+          <dt>Edit a slider</dt>
+          <dd>Drag the knob or focus the slider and use the arrow keys. Double-click an ordinary slider or its value to restore its default. Some values also act as switches, including mixer mute, drawing length and delay time.</dd>
+          <dt>Edit a grid</dt>
+          <dd>Drag directly on a grid step to see just the slider you are adjusting. Drag up or right to increase and down or left to decrease. Release to save after a short pause. Tap a step to open its editor. Tap the large readout or wait two seconds after editing to save your changes. Tap outside or press Escape to cancel. An untouched preview closes without changing the step.</dd>
+          <dt>Switch screen sizes</dt>
+          <dd>At 700 pixels wide or less, aP melodies and dP use the first four bars. Wider screens show eight. B6 loop controls and WAV kits follow that limit. Changing layouts stops playback. Your longer loop setting returns on a wide screen unless you edit it. Project files keep all eight bars.</dd>
+          <dd>Page clears and generation affect visible bars. B1 placement stops at the last visible step. Whole Phace resets still clear the entire Phace.</dd>
+          <dt>Read the clock</dt>
+          <dd>In aP and dP B1, time runs down 16 rows, then across to the next bar. Tap a numbered row label to switch all grids between decimal (1–16) and hex (0–F). The music stays in place.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="save" class="color-ip-white">
+        <h2>Snapshots &amp; resets</h2>
+        <dl>
+          <dt>Save a version</dt>
+          <dd>Open B6. Hold an empty snapshot slot until the fill completes, then release. Tap a filled slot to recall it. Holding a filled slot deletes it. Use another empty slot to keep both versions.</dd>
+          <dt>Choose the scope</dt>
+          <dd>Each Phace has eight slots. An sP snapshot includes both engines. An iP snapshot recalls the whole project. Export the full project to carry the snapshot banks with it.</dd>
+          <dt>Reset a page</dt>
+          <dd>On a working page, holding its active bank button generally resets the displayed controls or clears that grid. Save a snapshot first. A quick tap can change pages instead.</dd>
+          <dt>Reset settings only</dt>
+          <dd>On the selector, hold a Phace name to reset that Phace’s B6 controls. This also opens its settings.</dd>
+          <dt>Reset a Phace</dt>
+          <dd>Holding B6 from a working page resets the current Phace. On sP this resets the active engine and shared processing, including routing.</dd>
+          <dt>Reset the entire project</dt>
+          <dd><strong>Holding B6 from an iP working page or holding New on iP B4 clears the project and all snapshot banks.</strong> Export a backup before either action.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="play" class="color-ip-white">
+        <h2>Playback &amp; mixer</h2>
+        <dl>
+          <dt>Noise and drone levels</dt>
+          <dd>In the mix, Noise starts 24 dB lower and Drone 18 dB lower. Start on nP or dnP to audition at the original level. All six faders share the same range. Older projects retain their saved sound. Reset the mixer to adopt the new defaults.</dd>
+          <dt>Start a mix</dt>
+          <dd>Open iP B2 before pressing Play. Tap the dB value to mute or unmute a channel. Moving its fader unmutes it. Double-click the value to restore its level. Hold active B2 to reset mixer settings and clear both saved and temporary mutes. Playback continues.</dd>
+          <dt>Synth or Arp</dt>
+          <dd>The first fader serves one source at a time. Synth repeats the project root at the sP loop length. Arp plays the most recent aP melody or workspace. Use Arp / Synth Playback to switch. While stopped, visiting sP selects Synth and visiting aP selects Arp. During playback the starting source stays selected until you switch it yourself.</dd>
+          <dt>Audition while playing</dt>
+          <dd>Play keeps the starting audition while you navigate. Start on iP B2 to edit individual sounds in the full mix. Start on a sound page to audition its source. You can still change mixer levels and mutes yourself. Temporary mutes end at Stop. To change auditions, stop and press Play on the page you want.</dd>
+          <dt>Stop and restart</dt>
+          <dd>Stop fades the sound. Changing Root Note, Scale, Tempo or Swing also stops playback. Press Play again after changing them. An unprepared pitch can skip a hit while the sound rebuilds.</dd>
+          <dt>Play an arrangement</dt>
+          <dd>Start on B1 or B3 to play from row 1 through the last assigned row across all four pages, then loop. Empty cells are silent for that bar. An empty arrangement stays stopped. Start on B2 to hear the mixer independently. <a href="#ip">Arrangement editing</a></dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="ip" class="color-ip-white">
+        <h2>iP · Project</h2>
+        <dl>
+          <dt>B1 · Sequencer</dt>
+          <dd>Four pages hold 64 bars. The narrow view shows the first four lanes. Switch to the wide view to edit Drone and Noise. Here each row is a bar. The first lane stores either Arp choices such as M2B3 (melody 2, bar 3) or Synth trigger steps 1–16. Switch modes in B2. Each has separate entries and automation.</dd>
+          <dt>Other lanes</dt>
+          <dd>Kick, Snare and Hat each list visible bars with hits for that instrument. Arp lists visible M1–M4 bars with note starts, including linked harmony and melody. Zero Chance or Volume removes a trigger from consideration. Empty cells suggest the next available bar. Saved assignments stay editable even if their source is cleared. Use the dash to clear a source. Tap Drone or Noise once for On and again to clear it. Adjacent bars keep the sound running. Clearing a cell removes its own B3 command. Older degree assignments still play their pitch or tone change until cleared and switched back on.</dd>
+          <dt>B1 · Generate</dt>
+          <dd>B5 replaces the visible lanes and automation on the current 16-row page. It cycles through available bars, with possible drum or ambient introductions and variations. Hidden lanes and other pages stay intact. Save a snapshot first to keep your existing arrangement.</dd>
+          <dt>B3 · Fades</dt>
+          <dd>B1 and B3 share the page number. Press the active bank again to advance. Drag an assigned cell to choose Type or tap for all controls. Choose 1, 2, 4 or 8 bars. The dash clears a command. Empty outlined cells continue a multi-bar command. A new command takes over. Rests silence the lane while time keeps moving.</dd>
+          <dt>Target</dt>
+          <dd>Level sets the lane immediately. Fade moves from the playing level to Target over the selected bars. Both hold until changed. Each trip through the song starts at 100% of the mixer setting. Try Level 83% on row 1, Fade 35% for two bars on row 2 and Fade 83% for two bars on row 4.</dd>
+          <dt>Depth</dt>
+          <dd>These shapes return to the underlying level. Depth 100% cuts to silence, 50% cuts halfway. Duck cuts and fades back up. Fall fades down then returns. Dip fades down and back up. Swell starts low, rises and falls. Gate holds the cut. Pulse rises and falls four times per bar. For repeated reverse swells, put Duck 100% on consecutive bars.</dd>
+          <dt>B2, B4 and B5</dt>
+          <dd>Use <a href="#play">Mixer</a> for playback, <a href="#files">Project files</a> for import and export, and Help for this manual. Tap another bank to leave Help.</dd>
+          <dt>B6 · Project settings</dt>
+          <dd>Name the project and set Root Note, Scale, Tempo and Swing. Choose the note name here. Octave on sP B6 and aP B6 is one shared setting, 1–7, initially 4. Changing it on either page retunes both during playback. Double-click to reset. Loading a snapshot of either Phace restores the shared octave.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="sp" class="color-sp-fm-blue">
+        <h2>sP · Synth</h2>
+        <dl>
+          <dt>B6 · Choose an engine</dt>
+          <dd>Blue indicates FM and pink indicates Pretty. Loop Length sets how often the root repeats. The <a href="#env">envelope</a> determines how the note unfolds between triggers.</dd>
+          <dt>B1 · FM</dt>
+          <dd>Start with Patch Preset on P1. It can recall settings across several pages. Carrier Volume sets the main voice. Bring up a Harmony volume to hear its Offset. On P2, raise Mod 1 Amount before comparing ratios and waves. Add Mod 2 for more complexity.</dd>
+          <dt>B1 · Pretty</dt>
+          <dd>On P1, start with Voice Preset, then shape Body, Harmonics and Spread. On P2, choose a Tone Preset. Raise Chime for a brighter attack or try Tremolo for movement. Compare Blend settings on a sustained note.</dd>
+          <dt>B1 P3 · Noise / Transient</dt>
+          <dd>Noise adds a continuing texture. Transient adds a short attack. Choose a source and raise its volume. Both layers have positions in <a href="#route">Effects Routing</a>.</dd>
+          <dt>B2–B4 · Shape the sound</dt>
+          <dd>Open <a href="#fx">Effects</a>, <a href="#eq">EQ</a> or <a href="#env">Envelopes</a>. When editing a voice during playback, pause briefly to hear the replacement note. The clock keeps running.</dd>
+          <dt>B5 · Randomize</dt>
+          <dd>Tap to vary eligible controls on the current page. Hold to vary B1, B3 and B4 for the active engine. The full roll leaves B2 alone. Pretty keeps its Volume and Blend settings.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="env" class="color-sp-fm-blue">
+        <h2>sP B4 · Envelopes</h2>
+        <dl>
+          <dt>FM P1 · AHDHD</dt>
+          <dd>Attack rises to the peak. Hold 1 keeps it there. Decay 1 falls to Decay %, Hold 2 stays at that level, and Decay 2 fades out. Time Multiplier scales the timing. P2 adds Instrument Behavior and Character.</dd>
+          <dt>Pretty P1 · Contour</dt>
+          <dd>Use Attack, Body Decay, Overtone Decay, Damp and Release to shape the body and upper harmonics separately. Shorten Overtone Decay to let a bright attack settle into a softer tone.</dd>
+          <dt>Which envelope plays?</dt>
+          <dd>Start playback on P1 to audition its own envelope until Stop. Start elsewhere to hear the selection on Drawn Envelope. That page is P3 for FM and P2 for Pretty. Select the first preset, AHDHD or Contour, to keep using P1 everywhere.</dd>
+          <dt>Read the graph</dt>
+          <dd>The first preset previews the P1 shape and locks Length and Smoothing. A second, dimmer curve appears when amplitude changes such as tremolo affect the shape. It is a visual guide.</dd>
+          <dt>Draw a rhythm</dt>
+          <dd>Draw anywhere between the baseline and ceiling. Leave space at the start for a delayed attack. Try four peaks separated by returns to the baseline. Completing a stroke selects Custom. The curve is smoothed, normalized and interpolated during playback.</dd>
+          <dt>Change the duration</dt>
+          <dd>Choose a shape or draw one. Tap the Length value to switch between 0.02–20 seconds and 20–180 seconds. Each range remembers its value. Long mode moves in half-second steps. Increase Smoothing to round sharp changes.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="fx" class="color-sp-fm-blue">
+        <h2>sP B2 · Effects</h2>
+        <dl>
+          <dt>P1 · Presets</dt>
+          <dd>Choose a preset to load its sound and suggested amount. FM and Pretty share the rack. To hear it on an aP melody, switch off Arp Tone.</dd>
+          <dt>P2 · Amounts</dt>
+          <dd>Tap B2 again to adjust wet levels. Off or 0% bypasses a processor. Compare one effect at a time on a familiar patch.</dd>
+          <dt>Texture</dt>
+          <dd>Bit Crush reduces resolution for sampler textures. Saturation adds harmonics and softens or clips peaks. Change their order to hear how the second effect treats the first.</dd>
+          <dt>Movement and stereo</dt>
+          <dd>Detune adds pitch offsets. Chorus adds moving copies. Width changes the stereo image. Try these on a sustained note with Delay and Reverb off.</dd>
+          <dt>Space</dt>
+          <dd>Delay repeats the sound. Reverb creates a decaying space. Convolution can suggest an instrument body, a speaker or a room. Tap the <a href="#detail">Delay or Convolution name</a> for detailed controls.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="route" class="color-sp-fm-blue">
+        <h2>sP B2 · Routing</h2>
+        <dl>
+          <dt>Open the path</dt>
+          <dd>Tap the Effects page title on P1. Read from top to bottom. Items on one row run in parallel. An indented continuation belongs to the same row. Dim entries show inactive modules.</dd>
+          <dt>Move a module</dt>
+          <dd>Drag into column 1 to give it a separate stage. Drag into another column on a row to join that stage. Moving a standalone module straight right joins the previous stage when available. Release to commit or press Escape to cancel.</dd>
+          <dt>Keyboard</dt>
+          <dd>Focus a module. Up and Down move it, Left separates it, and Right joins the preceding stage.</dd>
+          <dt>Try it with hiss</dt>
+          <dd>Set a Noise source and volume on B1 P3. Move Noise before EQ and lower High Cut. Move Noise after EQ to keep the hiss bright while the voice stays dark. Noise and Transient join at their row’s output. Parallel effects take their input before that row’s EQ.</dd>
+          <dt>Return or reset</dt>
+          <dd>Tap Effects Routing to return. Both B2 slider pages follow the route. Hold B2 in routing to restore the default order while keeping presets and amounts.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="detail" class="color-sp-fm-blue">
+        <h2>Delay &amp; Convolution</h2>
+        <dl>
+          <dt>Open and return</dt>
+          <dd>Tap the Delay or Convolution name on either B2 slider page. Tap the detail title or B2 to return. Hold B2 here to restore the selected preset’s detailed settings. Choosing another preset replaces your edits.</dd>
+          <dt>Delay timing</dt>
+          <dd>Tap the Time value to switch between tempo divisions and 10–4,000 ms. Each mode remembers its setting while editing. D means dotted and T means triplet. Paired divisions set left and right separately.</dd>
+          <dt>Repeat shape</dt>
+          <dd>Raise Feedback for more repeats. Stereo moves from independent channels through cross-feedback to Ping-Pong. Tone filters each pass. Diffusion softens echoes, Modulation adds drift and Saturation colors the repeats. Ducking lowers echoes while the source plays.</dd>
+          <dt>Convolution</dt>
+          <dd>Size changes the dimensions of the response. Length sets its duration. Pre-Delay leaves space after the attack. Balance Body and Reflections, then shape the result with Damping, Tone and Width. Try Piano Body on a short FM note.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="eq" class="color-sp-fm-blue">
+        <h2>sP B3 · EQ</h2>
+        <dl>
+          <dt>Read the graph</dt>
+          <dd>The bright curve combines the cuts and three adjustable bands. The dim curve isolates the page you’re editing. The translucent spectrum shows the sound leaving EQ during playback. Its height shows relative signal strength.</dd>
+          <dt>P1 · Cuts</dt>
+          <dd>The lit section between the knobs is the frequency range that passes through. Move the left knob right to remove lows or the right knob left to remove highs. Drag the lit section to shift both cuts. Double-click a knob or its value to disable that cut. Hold B3 here to clear both.</dd>
+          <dt>P2–P4 · EQ 1–3</dt>
+          <dd>Each page controls one band. Choose Low, Mid, High or All. Each range remembers its own Frequency, Gain and Q. Only the selected range of each band is active. Hold B3 to reset that range.</dd>
+          <dt>Find a frequency</dt>
+          <dd>Raise Gain slightly and sweep Frequency until the sound you want to change stands out. Reduce Gain to cut it. Lower Q affects a wider region. Higher Q narrows the change. Return Gain to 0 dB for comparison.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="ap" class="color-ap-orange">
+        <h2>aP · Melody &amp; arp</h2>
+        <dl>
+          <dt>B1 · Four arrangements</dt>
+          <dd>Tap B1 to cycle M1–M4. Drag a grid step to change Source. Source skips parts with no notes in visible B2 bars. Full phrases and mixed pairs require both parts. With an empty list, create an idea on B2 first. Existing references remain editable when their sources are cleared. A1MA2H plays A1 Melody with A2 Harmony. Editing B2 changes every linked occurrence.</dd>
+          <dt>Copy a reference</dt>
+          <dd>The first blank step opens at the dash with Bar 1, Beat 1 and Length 1.0. Later blank steps recall the last settings for three seconds. Open an entry, dismiss it, then open a blank step. Tap the large readout to place the copy. Choose the dash and confirm to erase an entry.</dd>
+          <dt>B2 · Ideas</dt>
+          <dd>Tap B2 to cycle A1–A4. Tap the title to cycle Phrase, Harmony and Melody. All three views share the same score. The lower eight rows cover two bars on phones and four on wide screens. Hidden bars stay saved. Hold B2 to reset the current controls and clear the visible part, or both parts in Phrase.</dd>
+          <dt>Phrase</dt>
+          <dd>Choose Hiroshi, Postal or Bears with B4. B5 replaces both parts. The display plots pitch against time. Brighter strokes show the melody. Adjust Phrase, Complexity, Articulation and Variation to reshape a generated phrase. Edits and deliberate rests stay in their cells. A part regenerated separately stays independent until the next full generation.</dd>
+          <dt>Harmony and Melody</dt>
+          <dd>B2 Volume adjusts the entire Harmony or Melody part of the selected A1–A4 slot during playback. Each part has its own fader. 75% preserves the recorded balance, 0% mutes it, and 100% adds about 2.5 dB. The fader leaves note velocities intact and follows the source into B1, B3 and Melody WAVs. Set Length, then tap a cell. Harmony adds Voicing and Roll. Roll delays entrances while each member keeps its length. Melody adds Timing and Repeat. Empty entries open at the dash. Close without moving anything to keep the original. In Melody, tap a continuation and move the slider to insert a note. In Harmony, use New to insert inside a sustain. Choose a chord type and tap the large readout to apply current settings. Slide left and confirm to erase.</dd>
+          <dt>Bar, Beat and Length</dt>
+          <dd>Tap a step and choose a source bar in row one and a beat in row two. Position 2.3 starts at bar two, beat three. Length 0.2 plays two beats. Length 1.0 plays one bar. Choose one to sixteen beats, up to 4.0. On an empty grid, choose step 9, A1M, Bar 2, Beat 3 and Length 0.2. Confirm A1M 2.3 to hear just the last half of bar two after two beats of silence. Phones use the first two source bars. Hidden bars remain saved and silent.</dd>
+          <dt>Overlapping entries</dt>
+          <dd>Melody stops at the next Melody start. Harmony works independently. Deleting a later start reveals any remaining span. Each bar opens independently. Multi-bar placement stops at an occupied later bar start or the end of the visible grid.</dd>
+          <dt>B3 · Expression</dt>
+          <dd>Tap B3 to cycle Performance, Chance, Volume and Gate. Chance and Volume apply to the whole reference at its start. Zero silences a reference. <a href="#gates">Gate works differently.</a></dd>
+          <dt>B4 and B5 · Generate</dt>
+          <dd>B4 queues the personality. In Harmony or Melody, B5 replaces the visible part and keeps its live Volume setting. Repeat counts attacks for hand entry and controls density for B5. B1 generation rearranges populated B2 bars across the visible grid. On B3 it varies Chance or Volume. Gates stay manual.</dd>
+          <dt>B6 · Playback</dt>
+          <dd>Choose 1–4 or 1–8 bars depending on screen width. Arp Tone uses the fixed voice with short reflections. Turn it off to hear the selected synth patch and effects. Start on B1 or B3 for the current melody. On B2, start on Harmony or Melody to hear that part alone. Start on Phrase to hear both while you edit either part. The starting slot and part stay selected until you stop. Starting a mix with B2 as the Arp source follows the last selected slot and view. Choose Phrase before starting the mix to include both parts.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="gates" class="color-ap-orange">
+        <h2>aP B3 · Performance and gates</h2>
+        <dl>
+          <dt>Performance runs over four passes</dt>
+          <dd>On the P grid, tap any step. Pick Phrase, Complexity, Articulation or Variation, then a pass and an absolute value. Tap the large readout to accept the whole edit. Drag a grid step for a quick single change. The B3 button shows the pass during playback.</dd>
+          <dt>Copy a performance step</dt>
+          <dd>Hold a B3 Performance step until the fill completes, then release to clear every pass at that step. The B1 entry stays in place and earlier modulation continues. To copy a B3 Performance step, open it and dismiss the modal. Open a blank step within three seconds and tap the large readout to paste all passes. B1 uses the same three-second window. You can edit the copy before accepting it. Occupied steps always open with their own settings.</dd>
+          <dt>Try a four-pass swell</dt>
+          <dd>Start with a B2 Phrase in B1. On step one, set Articulation to Original for pass 1. Set Articulation to 60%, 95% and 25% on passes 2, 3 and 4. The grid reads OAAA. Each letter represents one pass. A plus sign means several settings. B5 replaces the loop’s commands. The opening step reads OAAA. On pass 1, Original restores every control used by the generator to its B2 setting. Pass 2 returns to the original articulation halfway through. Pass 3 holds longer notes. Pass 4 changes Variation halfway through and keeps both changes until pass 1 begins. Hold B3 to clear visible commands.</dd>
+          <dt>Changing a phrase mid-bar</dt>
+          <dd>Commands follow both parts across B1 source changes. Play starts with the B2 settings. Each change carries through blank steps and passes, including pass 4 into pass 1. Only Original restores that control to B2. A new value replaces the previous one. Stopping and starting playback resets all four controls. Tap a pass to select it. Filled passes contain instructions. Hold a pass to clear all its instructions at this step. The far-left dash removes only the selected control's instruction, leaving earlier changes in effect. One position to the right, Original restores the B2 setting (O). Choosing the matching B2 value also restores it. The dim text beside the label shows the B2 reference. The right side shows the current value. Variation calls its unvaried pattern Base. Tap the large readout to confirm. Notes already playing finish normally. Only material linked to the Phrase generator follows these controls. Manual changes and independently generated parts are preserved.</dd>
+          <dt>A gate says when to release</dt>
+          <dd>Add a gate on any step, even one without a note. A blank does nothing. 1% releases near the start of the step, 50% halfway through and 100% at its end. Move to zero to clear just the gate.</dd>
+          <dt>Stored lengths</dt>
+          <dd>B1 follows B2 lengths across consecutive source bars. A cut, synth envelope or B3 gate can shorten a note.</dd>
+          <dt>One full bar</dt>
+          <dd>Set B2 Melody Length to one bar. Enter a note at A1 step one. Link A1 on B1. On B3 Gate try a 50% release on step 8.</dd>
+          <dt>Two quick notes</dt>
+          <dd>Set B2 Melody Length to 1/16 and Repeat to 2 before entering a melody note in B2. Older B1 split steps still play until replaced.</dd>
+          <dt>Clear separately</dt>
+          <dd>Hold B1 to clear both parts on the visible grid. Independent release commands can remain. Hold B3 on the Gate page to clear those commands.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="dp" class="color-dp-kick-red">
+        <h2>dP · Drums</h2>
+        <dl>
+          <dt>B1 · Pattern</dt>
+          <dd>Tap B1 to cycle Kick, Snare and Hat. Tap a step to cycle full hit, half-volume hit and empty. For a simple groove, put kicks on 1 and 9, snares on 5 and 13, and hats on odd-numbered steps. Set B6 Loop Length to 1 bar.</dd>
+          <dt>B2 · Drum synth</dt>
+          <dd>Press Play on B2 to solo the displayed drum. Start on B1 or B3 for the whole kit. You can then visit B2 and edit any drum while the kit plays. The preset name dims when the settings differ.</dd>
+          <dt>B6 · Glue</dt>
+          <dd>GLUE compresses the whole drum kit. Try 25% for punch, 50% for rhythmic pumping and 100% for heavy compression and saturation. Makeup gain follows the slider. The compressor listens mostly before the mixer faders. At stronger settings, lowering a fader can also ease compression. A muted drum stops driving Glue during playback. Drag fully left or double-click the value for Off. The combined Drums WAV includes Glue. Individual hits and instrument bars stay dry.</dd>
+          <dt>Shape the kick</dt>
+          <dd>Pitch sets the low note. Punch sets how high the attack starts. Sweep sets how quickly it falls. Decay controls the tail. Tone adds a pitched beater, Noise adds a brief texture and Shape adds harmonic weight.</dd>
+          <dd>For a soft pulse, choose LOFI. It plays 7 dB lower and keeps that trim through edits and WAV export. Choose another preset to restore normal output. The mixer stays where you set it.</dd>
+          <dt>Shape the snare</dt>
+          <dd>Tap SNAP : BRUSH to edit Brush. Tap BRUSH : SNAP to return. Both values stay in effect. Raise Brush to fade into a later part of the snare tail. Set Brush to 0 for the full strike. Snap below 50 softens the attack and above 50 sharpens it. The BRUSH preset starts with both at 50. Body controls the pitched hit, Noise sets wire level and Tone adjusts brightness. Decay sets length. Keep Ring at zero to avoid extra pitch. Shape adds saturation while keeping the hit level steady.</dd>
+          <dt>Shape the hat</dt>
+          <dd>Tap DECAY : OPEN to edit Open. Decay sets the closed length. Open extends the wash and lets the metal ring out. Both settings stay active. Try the OPEN preset after NEEDLE. Each new hat fades the previous one out in 3 ms, including repeats. Skipped steps let it ring. Individual WAV hits keep the full tail.</dd>
+          <dt>B3 · Variations</dt>
+          <dd>Select the instrument, then cycle B3 through Chance, Volume and Repeat. Repeat can add a hit to an empty step. The dots show the timing pattern. Choose a dash to clear the repeat.</dd>
+          <dt>B4 and B5 · Generate</dt>
+          <dd>B4 changes style. Tap B5 for the current pattern, synth or eligible variation. Hold B5 for all three instruments in the current bank. B2 keeps preset selections. A full B3 roll varies Chance and Volume and keeps repeats intact.</dd>
+          <dt>B6 · Borders</dt>
+          <dd>Turn on Borders to see hits from the other instruments at the top and bottom of a step. Red is Kick, green is Snare and yellow is Hat. Brighter edges indicate louder hits.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="np" class="color-np-purple">
+        <h2>nP · Noise</h2>
+        <p>The selected preset name dims when you change a setting it controls. Restore those settings to brighten it again. B1 and B2 presets leave Amount independent.</p>
+        <dl>
+          <dt>B1 · Noise</dt>
+          <dd>Choose a preset, then balance Body and Air. Noise uses the same 48 kHz engine for playback and export, even when the device runs at another rate. Each new performance can have different random details. B1 and B2 presets keep their own Amount settings, even when choosing INIT. Reset the page to restore Amount too. Color and Tone shape the continuous layer. Amount sets how much you hear. This is a separate mixer channel from sP’s noise texture.</dd>
+          <dt>B2 · Artifact</dt>
+          <dd>Use Character for the kind of surface detail, Density for how often it appears and Size for its scale. Lower Amount to hear the continuous layer underneath. Existing crackles finish as you edit. New events follow the updated settings.</dd>
+          <dt>B3 · Movement</dt>
+          <dd>Try a slow Motion Speed with a small amount of Color / Timbre Motion. Add Density Motion for less regular artifacts. Volume Motion shapes the continuous layer. Its slow breathing remains at zero. Stereo Motion moves the sound locally. Speed changes keep the current motion phase.</dd>
+          <dt>B4–B6</dt>
+          <dd>B4 shapes <a href="#beds">space</a>. Delay adds two cross-channel echoes. Raising it makes the repeats stronger and warmer. At zero the original faint echoes remain. Reverb adds a diffuse stereo tail, even at zero Delay. Slider edits preserve both effects. Stop fades the sound and its effects together. Tap B5 to randomize this page or hold it for all four banks. Choose Export Length and Opposed Orbit on B6.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="dnp" class="color-dnp-mint">
+        <h2>dnP · Drone</h2>
+        <p>The selected preset name dims when you change a setting it controls. Restore those settings to brighten it again.</p>
+        <dl>
+          <dt>B1 · Voice</dt>
+          <dd>Notes / Harmony selects one of 12 interval patterns. The names describe the starting intervals before scale matching. Voices selects 1–5 notes. Spread moves the upper voices by octaves from Tight to Wide. With only one or two voices, Spread has no effect. Register shifts all drone voices together in five octave steps from −2 to +2. Double-click to return to 0. Harmony picks the closest project scale note, favoring the lower note on ties. Extremely high voices shift down by whole octaves to stay within range. OCTAVES and LUMINOUS start at Center. Source and the controls on B2–B4 adjust the running drone. When the notes or voice count change, pause briefly for the new voicing to fade in.</dd>
+          <dt>B2 · Tone</dt>
+          <dd>Set Harmonics and Brightness first. Resonance adds fifth and seventh harmonics. Texture / Air adds noise and Saturation adds density and gain.</dd>
+          <dt>B3 · Movement</dt>
+          <dd>INIT restores the same movement as a page reset. Set a slow Motion Speed. Add Pitch Drift for gentle tuning changes, then adjust Timbre, Volume and Stereo Motion. Listen through a full cycle before increasing the amounts.</dd>
+          <dt>B4–B6</dt>
+          <dd>B4 shapes <a href="#beds">space</a>. Delay adjusts the level and timing of echoes that cross between channels. Reverb feeds those echoes back into the delay. With Delay at zero, Reverb is inaudible. Tap B5 to vary the displayed page or hold it for all four banks. B6 contains snapshots, Export Length and Opposed Orbit.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="beds" class="color-dnp-mint">
+        <h2>Noise &amp; drone together</h2>
+        <dl>
+          <dt>B4 · Space</dt>
+          <dd>Each bed has separate Width, Delay, Reverb, Space Motion and Distance controls. Start with a narrow drone and wider noise so the two are easy to distinguish.</dd>
+          <dt>Opposed Orbit</dt>
+          <dd>This switch is shared by nP B6, dnP B6 and iP B2. With it on, auditioning either bed brings in both with opposite stereo motion. Raise B4 Space Motion on either bed. The higher setting controls both beds. B3 Stereo Motion adds independent movement.</dd>
+          <dt>Hear one bed</dt>
+          <dd>Turn Opposed Orbit off from that bed’s settings during audition to silence the companion. Turning it off at the mixer leaves the current mute choices in place.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="files" class="color-ip-white">
+        <h2>iP B4 · Project files</h2>
+        <dl>
+          <dt>Before you start</dt>
+          <dd>Use the same browser profile and localhost address for autosave. A different port or browser has separate storage. Routing, Delay and Convolution edits autosave while the editor is open. Reloading returns to the parent effects page. Keep an exported ZIP before replacing a project or clearing browser data.</dd>
+          <dt>Build a ZIP</dt>
+          <dd>Project JSON is always included. Tap individual cells to select patches or WAVs. A column heading toggles its group. Project toggles every optional selection, including unfinished formats. Hold Export and release. Progress appears above Export.</dd>
+          <dt>Patches or audio?</dt>
+          <dd>Patches save editable settings. Arp saves the B2 workspaces. Melody saves B1 links, older notes and B3 variations. Save the project to include source music. Sequencer saves assignments only. Audio creates <a href="#wav">WAV construction kits</a>. You can request both in one ZIP.</dd>
+          <dt>Import</dt>
+          <dd>Hold Import and choose an original ZIP, project JSON or standalone patch JSON. A project restores the workspace and snapshot banks. A patch replaces its own part only. ZIP import reads project.json and skips the WAVs. The 8 MiB limit applies to JSON.</dd>
+          <dt>Partial export</dt>
+          <dd>MIDI and M8S are pending. Selecting them can produce a partial status. The supported files still export. Audio is export-only.</dd>
+          <dt>New</dt>
+          <dd>Hold New to clear the working project and all snapshot banks. Export a backup first.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="wav" class="color-ip-white">
+        <h2>WAV construction kits</h2>
+        <dl>
+          <dt>Synth</dt>
+          <dd>Get dry mono and processed stereo notes from the active FM or Pretty patch across three scale registers. Seven-note scales give up to 21 pitches. The kit omits notes above MIDI 127. The root is marked. Enabled noise and attack layers can add separate samples.</dd>
+          <dt>Melody</dt>
+          <dd>Export the populated aP B1 melodies within the B6 loop. Copy B2 ideas to B1 first. Full phrases keep rests and effects across bars. Individual files start clean for each bar with attacks. Chance is decided once for both versions.</dd>
+          <dt>Drums</dt>
+          <dd>Choose Kick, Snare or Hat for individual kits, or Drums for all three and a combined loop. Each instrument includes one-shots at 25%, 50%, 75% and 100%, plus sounding bars. The combined loop uses mixer levels.</dd>
+          <dt>Noise and Drone</dt>
+          <dd>Set each bed’s B6 Export Length separately. Choose 15, 30, 60, 120, 180 or 300 seconds. The default is 60 seconds. Select Noise and Drone for separate stereo loops.</dd>
+          <dt>Using samples</dt>
+          <dd>WAVs use 48 kHz, 16-bit PCM. Synth and melody exports preserve audible tails automatically, with up to 120 seconds of extra rendering. A bar can run long. Trim to the bar line for a strict loop or let the sample ring for a one-shot.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+
+      <section id="trouble" class="color-ip-white">
+        <h2>Quick checks</h2>
+        <dl>
+          <dt>I see a playhead but hear nothing</dt>
+          <dd>Stop and restart on iP B2. Check Mute, the Arp / Synth switch and the selected source. For Arp, check that a note falls inside the aP loop. For drums, check the dP loop and the selected instrument.</dd>
+          <dt>My melody sounds different</dt>
+          <dd>Check Arp Tone on aP B6. Turn it off for FM or Pretty. If you were editing an envelope on B4 P1, check the selected drawing as well. <a href="#env">Which envelope plays?</a></dd>
+          <dt>A step disappeared</dt>
+          <dd>On Chance and Volume, zero can remove the hit or note. Check the gate grid separately. If a note only disappears sometimes, check Chance and let recent patch edits finish rendering.</dd>
+          <dt>My sound is missing from the ZIP</dt>
+          <dd>Select the sound under Audio to include WAV files. Check the loop length and whether the selected grid contains notes. Use localhost for the full effects engine. Start the supplied server and open <strong>http://localhost:3000/</strong> in the same browser profile.</dd>
+        </dl>
+        <a href="#contents">Back to contents</a>
+      </section>
+    </main>
+  </body>
+</html>

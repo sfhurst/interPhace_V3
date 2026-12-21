@@ -1,0 +1,1 @@
+DISPLAY_RECIPES["iP-b0-p0"] = { location: "iP-b0-p0", color: "color-ip-white", title: "interPhace", splash: true, bottomMode: "phace-selector", bottom: PHACE_SELECTOR_BOTTOM.map((item, index) => ({ ...item, active: index === 0 })) };

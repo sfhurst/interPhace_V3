@@ -1,0 +1,32 @@
+// Run in a disposable browser project.
+(async()=>{
+ const p=ideaPage(4),assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+ parameterState["arp.p4.view"]="melody";
+ gridState.delete(ideaKey(4));changeDisplay(p.location,true);
+ const cell=i=>document.querySelectorAll("#ui-grid button")[i-1];
+ const input=document.querySelector("#ui-modal-slider-1 input");
+ const change=(control,v)=>{control.value=v;control.dispatchEvent(new Event("input",{bubbles:true}))};
+ const set=(i,v)=>change(document.getElementById("ui-slider-s0"+i+"-input"),v);
+ const outside=()=>document.body.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,cancelable:true}));
+ const accept=()=>document.getElementById("ui-modal-display").click();
+ const notes=()=>ideaScore(4).melody[0].notes;
+ set(1,5);set(2,51);set(4,1);cell(65).click();
+ assert(document.getElementById("ui-modal-grid").classList.contains("is-hidden"),"buttons");
+ assert(+input.value===0,"empty");
+ outside();assert(!ideaScore(4).melody.length,"empty close");
+ cell(65).click();
+ const pitch=4*ideaScale().length+1;
+ change(input,pitch);
+ outside();assert(!ideaScore(4).melody.length,"cancel input");
+ cell(65).click();change(input,pitch);accept();assert(notes()[0].v===75&&notes()[0].l===4,"accepted");
+ set(2,72);cell(65).click();outside();assert(notes()[0].v===75,"preserve on outside");
+ set(2,81);cell(65).click();await new Promise(r=>setTimeout(r,2180));
+ assert(!document.getElementById("ui-modal").open&&notes()[0].v===75,"timeout");
+ cell(73).click();change(input,pitch);accept();assert(ideaScore(4).melody[1].t===1&&notes()[0].l===1,"insert");
+ cell(65).click();change(input,0);accept();assert(!notes().length,"erase");
+ cell(65).click();change(input,1);accept();assert(notes().length===1,"lowest");
+ cell(65).click();change(input,pitch);accept();assert(notes()[0].d===0,"restore");
+ cell(65).click();change(input,0);accept();
+ assert(!notes().length&&ideaScore(4).melody[0].pin&&ideaScore(4).melody[1].notes.length,"protected");
+ return "passed "+innerWidth;
+})();

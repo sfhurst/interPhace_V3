@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>interPhace · Update 59</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./template.css">
+  </head>
+  <body>
+    <svg class="icon-library" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="icon-mixer" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="7" width="4" height="4" rx="1"/><rect x="10" y="13" width="4" height="4" rx="1"/><rect x="16" y="9" width="4" height="4" rx="1"/></symbol>
+        <symbol id="icon-sequencer" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" fill="currentColor"/></symbol>
+        <symbol id="icon-export" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M5 16v4h14v-4"/></symbol>
+        <symbol id="icon-noise-controls" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
+        <symbol id="icon-melody" viewBox="0 0 24 24"><path d="M9 18V6l9-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="15.5" cy="16" r="2.5"/></symbol>
+        <symbol id="icon-arp-pattern" viewBox="0 0 24 24"><path d="M5 17h3v-3h3v-3h3V8h5"/><path d="M16 5l3 3-3 3"/></symbol>
+        <symbol id="icon-drum-chance" viewBox="0 0 24 24"><path d="M12 11.4c-1.5-1.1-3.7-2.1-5.2-1.2-1.6.9-1.6 3.3-.1 4.3 1.3.9 3.5.1 5.3-1.3M12 11.4c1.5-1.1 3.7-2.1 5.2-1.2 1.6.9 1.6 3.3.1 4.3-1.3.9-3.5.1-5.3-1.3M11.9 11.5c-1.1-1.5-2.1-3.7-1.2-5.2.9-1.6 3.3-1.6 4.3-.1.9 1.3.1 3.5-1.3 5.3M12.1 11.5c-1.1 1.5-2.1 3.7-1.2 5.2.9 1.6 3.3 1.6 4.3.1.9-1.3.1-3.5-1.3-5.3M12 13.2c-.2 3.2-1.1 5.4-2.8 7"/></symbol>
+        <symbol id="icon-kick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/></symbol>
+        <symbol id="icon-snare" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="7.2" ry="2.8"/><path d="M4.8 8v8c0 1.55 3.22 2.8 7.2 2.8s7.2-1.25 7.2-2.8V8"/><path d="M7 12.4l10 3.2M7 15.6l10-3.2"/></symbol>
+        <symbol id="icon-hat" viewBox="0 0 24 24"><path d="M4.5 10.5h15L12 6zM5.5 13.5h13L12 17z"/><path d="M12 3v3M12 17v4"/></symbol>
+        <symbol id="icon-drum-synth" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M6.5 5v8M9.5 5v8M12.5 5v8M15.5 5v8M18.5 5v8"/><path d="M8 5v6h2V5M13 5v6h2V5M17 5v6h2V5"/></symbol>
+        <symbol id="icon-synth-carrier" viewBox="0 0 24 24"><path d="M4 12h3l2-5 3 10 3-10 2 5h3"/></symbol>
+        <symbol id="icon-synth-effects" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="11" cy="17" r="1.5"/></symbol>
+        <symbol id="icon-synth-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/><circle cx="9" cy="7" r="1.5"/><circle cx="14" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></symbol>
+        <symbol id="icon-synth-envelope" viewBox="0 0 24 24"><path d="M3 18 7 6h4l3 7h3l4-7"/></symbol>
+        <symbol id="icon-random" viewBox="0 0 24 24"><path d="M4 7h3.4c1.4 0 2.2.7 3 1.8l3.2 4.5c.8 1.1 1.6 1.7 3 1.7H20M17 12l3 3-3 3M4 17h3.4c1.4 0 2.2-.7 3-1.8l3.2-4.5c.8-1.1 1.6-1.7 3-1.7H20M17 4l3 3-3 3"/></symbol>
+        <symbol id="icon-phace" viewBox="0 0 24 24"><circle class="phace-core" stroke="var(--color-ip-white)" cx="12" cy="12" r="2.15"/><g stroke="var(--color-ip-white)" transform="rotate(0 12 12)"><path d="M12 12V4.1h1.55c1.35 0 2.25.75 2.25 1.9s-.9 1.9-2.25 1.9H12"/></g><g stroke="var(--color-sp-fm-blue)" transform="rotate(60 12 12)"><path d="M12 12V4.1h1.55c1.35 0 2.25.75 2.25 1.9s-.9 1.9-2.25 1.9H12"/></g><g stroke="var(--color-ap-orange)" transform="rotate(120 12 12)"><path d="M12 12V4.1h1.55c1.35 0 2.25.75 2.25 1.9s-.9 1.9-2.25 1.9H12"/></g><g stroke="var(--color-dp-kick-red)" transform="rotate(180 12 12)"><path d="M12 12V4.1h1.55c1.35 0 2.25.75 2.25 1.9s-.9 1.9-2.25 1.9H12"/></g><g stroke="var(--color-np-purple)" transform="rotate(240 12 12)"><path d="M12 12V4.1h1.55c1.35 0 2.25.75 2.25 1.9s-.9 1.9-2.25 1.9H12"/></g><g stroke="var(--color-dnp-mint)" transform="rotate(300 12 12)"><path d="M12 12V4.1h1.55c1.35 0 2.25.75 2.25 1.9s-.9 1.9-2.25 1.9H12"/></g></symbol>
+      </defs>
+    </svg>
+
+    <!--
+      Static physical control inventory.
+      display.js changes only display state: it never creates, moves, or sizes
+      controls. The initial iP start display exposes only the persistent chrome.
+    -->
+    <main id="ui-shell" class="ui-shell" aria-label="interPhace" data-display-location="iP-b0-p0">
+      <header class="topbar">
+        <button id="ui-top-phace" class="nameplate nameplate--left" type="button">interPhace</button>
+        <button id="ui-top-transport" class="transport" type="button" aria-label="Play">
+          <span aria-hidden="true">▶</span>
+        </button>
+        <button id="ui-top-nameplate" class="nameplate nameplate--right" type="button">hurst.audio</button>
+      </header>
+
+      <section class="control-stage" aria-label="Main controls">
+        <aside id="ui-grid-labels" class="row-labels is-hidden" aria-label="Grid row labels">
+          <button id="ui-row-label-r01" type="button">1</button>
+          <button id="ui-row-label-r02" type="button">2</button>
+          <button id="ui-row-label-r03" type="button">3</button>
+          <button id="ui-row-label-r04" type="button">4</button>
+          <button id="ui-row-label-r05" type="button">5</button>
+          <button id="ui-row-label-r06" type="button">6</button>
+          <button id="ui-row-label-r07" type="button">7</button>
+          <button id="ui-row-label-r08" type="button">8</button>
+          <button id="ui-row-label-r09" type="button">9</button>
+          <button id="ui-row-label-r10" type="button">10</button>
+          <button id="ui-row-label-r11" type="button">11</button>
+          <button id="ui-row-label-r12" type="button">12</button>
+          <button id="ui-row-label-r13" type="button">13</button>
+          <button id="ui-row-label-r14" type="button">14</button>
+          <button id="ui-row-label-r15" type="button">15</button>
+          <button id="ui-row-label-r16" type="button">16</button>
+        </aside>
+
+        <section id="ui-grid" class="grid is-hidden" aria-label="16 by 8 control grid">
+          <button id="ui-grid-r01-c01" type="button" aria-label="Row 1 column 1"></button>
+          <button id="ui-grid-r01-c02" type="button" aria-label="Row 1 column 2"></button>
+          <button id="ui-grid-r01-c03" type="button" aria-label="Row 1 column 3"></button>
+          <button id="ui-grid-r01-c04" type="button" aria-label="Row 1 column 4"></button>
+          <button id="ui-grid-r01-c05" type="button" aria-label="Row 1 column 5"></button>
+          <button id="ui-grid-r01-c06" type="button" aria-label="Row 1 column 6"></button>
+          <button id="ui-grid-r01-c07" type="button" aria-label="Row 1 column 7"></button>
+          <button id="ui-grid-r01-c08" type="button" aria-label="Row 1 column 8"></button>
+          <button id="ui-grid-r02-c01" type="button" aria-label="Row 2 column 1"></button>
+          <button id="ui-grid-r02-c02" type="button" aria-label="Row 2 column 2"></button>
+          <button id="ui-grid-r02-c03" type="button" aria-label="Row 2 column 3"></button>
+          <button id="ui-grid-r02-c04" type="button" aria-label="Row 2 column 4"></button>
+          <button id="ui-grid-r02-c05" type="button" aria-label="Row 2 column 5"></button>
+          <button id="ui-grid-r02-c06" type="button" aria-label="Row 2 column 6"></button>
+          <button id="ui-grid-r02-c07" type="button" aria-label="Row 2 column 7"></button>
+          <button id="ui-grid-r02-c08" type="button" aria-label="Row 2 column 8"></button>
+          <button id="ui-grid-r03-c01" type="button" aria-label="Row 3 column 1"></button>
+          <button id="ui-grid-r03-c02" type="button" aria-label="Row 3 column 2"></button>
+          <button id="ui-grid-r03-c03" type="button" aria-label="Row 3 column 3"></button>
+          <button id="ui-grid-r03-c04" type="button" aria-label="Row 3 column 4"></button>
+          <button id="ui-grid-r03-c05" type="button" aria-label="Row 3 column 5"></button>
+          <button id="ui-grid-r03-c06" type="button" aria-label="Row 3 column 6"></button>
+          <button id="ui-grid-r03-c07" type="button" aria-label="Row 3 column 7"></button>
+          <button id="ui-grid-r03-c08" type="button" aria-label="Row 3 column 8"></button>
+          <button id="ui-grid-r04-c01" type="button" aria-label="Row 4 column 1"></button>
+          <button id="ui-grid-r04-c02" type="button" aria-label="Row 4 column 2"></button>
+          <button id="ui-grid-r04-c03" type="button" aria-label="Row 4 column 3"></button>
+          <button id="ui-grid-r04-c04" type="button" aria-label="Row 4 column 4"></button>
+          <button id="ui-grid-r04-c05" type="button" aria-label="Row 4 column 5"></button>
+          <button id="ui-grid-r04-c06" type="button" aria-label="Row 4 column 6"></button>
+          <button id="ui-grid-r04-c07" type="button" aria-label="Row 4 column 7"></button>
+          <button id="ui-grid-r04-c08" type="button" aria-label="Row 4 column 8"></button>
+          <button id="ui-grid-r05-c01" type="button" aria-label="Row 5 column 1"></button>
+          <button id="ui-grid-r05-c02" type="button" aria-label="Row 5 column 2"></button>
+          <button id="ui-grid-r05-c03" type="button" aria-label="Row 5 column 3"></button>
+          <button id="ui-grid-r05-c04" type="button" aria-label="Row 5 column 4"></button>
+          <button id="ui-grid-r05-c05" type="button" aria-label="Row 5 column 5"></button>
+          <button id="ui-grid-r05-c06" type="button" aria-label="Row 5 column 6"></button>
+          <button id="ui-grid-r05-c07" type="button" aria-label="Row 5 column 7"></button>
+          <button id="ui-grid-r05-c08" type="button" aria-label="Row 5 column 8"></button>
+          <button id="ui-grid-r06-c01" type="button" aria-label="Row 6 column 1"></button>
+          <button id="ui-grid-r06-c02" type="button" aria-label="Row 6 column 2"></button>
+          <button id="ui-grid-r06-c03" type="button" aria-label="Row 6 column 3"></button>
+          <button id="ui-grid-r06-c04" type="button" aria-label="Row 6 column 4"></button>
+          <button id="ui-grid-r06-c05" type="button" aria-label="Row 6 column 5"></button>
+          <button id="ui-grid-r06-c06" type="button" aria-label="Row 6 column 6"></button>
+          <button id="ui-grid-r06-c07" type="button" aria-label="Row 6 column 7"></button>
+          <button id="ui-grid-r06-c08" type="button" aria-label="Row 6 column 8"></button>
+          <button id="ui-grid-r07-c01" type="button" aria-label="Row 7 column 1"></button>
+          <button id="ui-grid-r07-c02" type="button" aria-label="Row 7 column 2"></button>
+          <button id="ui-grid-r07-c03" type="button" aria-label="Row 7 column 3"></button>
+          <button id="ui-grid-r07-c04" type="button" aria-label="Row 7 column 4"></button>
+          <button id="ui-grid-r07-c05" type="button" aria-label="Row 7 column 5"></button>
+          <button id="ui-grid-r07-c06" type="button" aria-label="Row 7 column 6"></button>
+          <button id="ui-grid-r07-c07" type="button" aria-label="Row 7 column 7"></button>
+          <button id="ui-grid-r07-c08" type="button" aria-label="Row 7 column 8"></button>
+          <button id="ui-grid-r08-c01" type="button" aria-label="Row 8 column 1"></button>
+          <button id="ui-grid-r08-c02" type="button" aria-label="Row 8 column 2"></button>
+          <button id="ui-grid-r08-c03" type="button" aria-label="Row 8 column 3"></button>
+          <button id="ui-grid-r08-c04" type="button" aria-label="Row 8 column 4"></button>
+          <button id="ui-grid-r08-c05" type="button" aria-label="Row 8 column 5"></button>
+          <button id="ui-grid-r08-c06" type="button" aria-label="Row 8 column 6"></button>
+          <button id="ui-grid-r08-c07" type="button" aria-label="Row 8 column 7"></button>
+          <button id="ui-grid-r08-c08" type="button" aria-label="Row 8 column 8"></button>
+          <button id="ui-grid-r09-c01" type="button" aria-label="Row 9 column 1"></button>
+          <button id="ui-grid-r09-c02" type="button" aria-label="Row 9 column 2"></button>
+          <button id="ui-grid-r09-c03" type="button" aria-label="Row 9 column 3"></button>
+          <button id="ui-grid-r09-c04" type="button" aria-label="Row 9 column 4"></button>
+          <button id="ui-grid-r09-c05" type="button" aria-label="Row 9 column 5"></button>
+          <button id="ui-grid-r09-c06" type="button" aria-label="Row 9 column 6"></button>
+          <button id="ui-grid-r09-c07" type="button" aria-label="Row 9 column 7"></button>
+          <button id="ui-grid-r09-c08" type="button" aria-label="Row 9 column 8"></button>
+          <button id="ui-grid-r10-c01" type="button" aria-label="Row 10 column 1"></button>
+          <button id="ui-grid-r10-c02" type="button" aria-label="Row 10 column 2"></button>
+          <button id="ui-grid-r10-c03" type="button" aria-label="Row 10 column 3"></button>
+          <button id="ui-grid-r10-c04" type="button" aria-label="Row 10 column 4"></button>
+          <button id="ui-grid-r10-c05" type="button" aria-label="Row 10 column 5"></button>
+          <button id="ui-grid-r10-c06" type="button" aria-label="Row 10 column 6"></button>
+          <button id="ui-grid-r10-c07" type="button" aria-label="Row 10 column 7"></button>
+          <button id="ui-grid-r10-c08" type="button" aria-label="Row 10 column 8"></button>
+          <button id="ui-grid-r11-c01" type="button" aria-label="Row 11 column 1"></button>
+          <button id="ui-grid-r11-c02" type="button" aria-label="Row 11 column 2"></button>
+          <button id="ui-grid-r11-c03" type="button" aria-label="Row 11 column 3"></button>
+          <button id="ui-grid-r11-c04" type="button" aria-label="Row 11 column 4"></button>
+          <button id="ui-grid-r11-c05" type="button" aria-label="Row 11 column 5"></button>
+          <button id="ui-grid-r11-c06" type="button" aria-label="Row 11 column 6"></button>
+          <button id="ui-grid-r11-c07" type="button" aria-label="Row 11 column 7"></button>
+          <button id="ui-grid-r11-c08" type="button" aria-label="Row 11 column 8"></button>
+          <button id="ui-grid-r12-c01" type="button" aria-label="Row 12 column 1"></button>
+          <button id="ui-grid-r12-c02" type="button" aria-label="Row 12 column 2"></button>
+          <button id="ui-grid-r12-c03" type="button" aria-label="Row 12 column 3"></button>
+          <button id="ui-grid-r12-c04" type="button" aria-label="Row 12 column 4"></button>
+          <button id="ui-grid-r12-c05" type="button" aria-label="Row 12 column 5"></button>
+          <button id="ui-grid-r12-c06" type="button" aria-label="Row 12 column 6"></button>
+          <button id="ui-grid-r12-c07" type="button" aria-label="Row 12 column 7"></button>
+          <button id="ui-grid-r12-c08" type="button" aria-label="Row 12 column 8"></button>
+          <button id="ui-grid-r13-c01" type="button" aria-label="Row 13 column 1"></button>
+          <button id="ui-grid-r13-c02" type="button" aria-label="Row 13 column 2"></button>
+          <button id="ui-grid-r13-c03" type="button" aria-label="Row 13 column 3"></button>
+          <button id="ui-grid-r13-c04" type="button" aria-label="Row 13 column 4"></button>
+          <button id="ui-grid-r13-c05" type="button" aria-label="Row 13 column 5"></button>
+          <button id="ui-grid-r13-c06" type="button" aria-label="Row 13 column 6"></button>
+          <button id="ui-grid-r13-c07" type="button" aria-label="Row 13 column 7"></button>
+          <button id="ui-grid-r13-c08" type="button" aria-label="Row 13 column 8"></button>
+          <button id="ui-grid-r14-c01" type="button" aria-label="Row 14 column 1"></button>
+          <button id="ui-grid-r14-c02" type="button" aria-label="Row 14 column 2"></button>
+          <button id="ui-grid-r14-c03" type="button" aria-label="Row 14 column 3"></button>
+          <button id="ui-grid-r14-c04" type="button" aria-label="Row 14 column 4"></button>
+          <button id="ui-grid-r14-c05" type="button" aria-label="Row 14 column 5"></button>
+          <button id="ui-grid-r14-c06" type="button" aria-label="Row 14 column 6"></button>
+          <button id="ui-grid-r14-c07" type="button" aria-label="Row 14 column 7"></button>
+          <button id="ui-grid-r14-c08" type="button" aria-label="Row 14 column 8"></button>
+          <button id="ui-grid-r15-c01" type="button" aria-label="Row 15 column 1"></button>
+          <button id="ui-grid-r15-c02" type="button" aria-label="Row 15 column 2"></button>
+          <button id="ui-grid-r15-c03" type="button" aria-label="Row 15 column 3"></button>
+          <button id="ui-grid-r15-c04" type="button" aria-label="Row 15 column 4"></button>
+          <button id="ui-grid-r15-c05" type="button" aria-label="Row 15 column 5"></button>
+          <button id="ui-grid-r15-c06" type="button" aria-label="Row 15 column 6"></button>
+          <button id="ui-grid-r15-c07" type="button" aria-label="Row 15 column 7"></button>
+          <button id="ui-grid-r15-c08" type="button" aria-label="Row 15 column 8"></button>
+          <button id="ui-grid-r16-c01" type="button" aria-label="Row 16 column 1"></button>
+          <button id="ui-grid-r16-c02" type="button" aria-label="Row 16 column 2"></button>
+          <button id="ui-grid-r16-c03" type="button" aria-label="Row 16 column 3"></button>
+          <button id="ui-grid-r16-c04" type="button" aria-label="Row 16 column 4"></button>
+          <button id="ui-grid-r16-c05" type="button" aria-label="Row 16 column 5"></button>
+          <button id="ui-grid-r16-c06" type="button" aria-label="Row 16 column 6"></button>
+          <button id="ui-grid-r16-c07" type="button" aria-label="Row 16 column 7"></button>
+          <button id="ui-grid-r16-c08" type="button" aria-label="Row 16 column 8"></button>
+        </section>
+
+        <section class="control-stack" aria-label="Slider and toggle controls">
+        <div id="ui-main-title" class="main-title color-page-title is-hidden" aria-live="polite"></div>
+        <section id="ui-sliders" class="slider-bank is-hidden" aria-label="Sliders">
+          <section class="slider-control"><button id="ui-slider-s01-name" type="button">Slider 1</button><button id="ui-slider-s01-value" type="button">0</button><input id="ui-slider-s01-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s01-name ui-slider-s01-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s02-name" type="button">Slider 2</button><button id="ui-slider-s02-value" type="button">0</button><input id="ui-slider-s02-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s02-name ui-slider-s02-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s03-name" type="button">Slider 3</button><button id="ui-slider-s03-value" type="button">0</button><input id="ui-slider-s03-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s03-name ui-slider-s03-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s04-name" type="button">Slider 4</button><button id="ui-slider-s04-value" type="button">0</button><input id="ui-slider-s04-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s04-name ui-slider-s04-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s05-name" type="button">Slider 5</button><button id="ui-slider-s05-value" type="button">0</button><input id="ui-slider-s05-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s05-name ui-slider-s05-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s06-name" type="button">Slider 6</button><button id="ui-slider-s06-value" type="button">0</button><input id="ui-slider-s06-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s06-name ui-slider-s06-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s07-name" type="button">Slider 7</button><button id="ui-slider-s07-value" type="button">0</button><input id="ui-slider-s07-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s07-name ui-slider-s07-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s08-name" type="button">Slider 8</button><button id="ui-slider-s08-value" type="button">0</button><input id="ui-slider-s08-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s08-name ui-slider-s08-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s09-name" type="button">Slider 9</button><button id="ui-slider-s09-value" type="button">0</button><input id="ui-slider-s09-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s09-name ui-slider-s09-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s10-name" type="button">Slider 10</button><button id="ui-slider-s10-value" type="button">0</button><input id="ui-slider-s10-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s10-name ui-slider-s10-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s11-name" type="button">Slider 11</button><button id="ui-slider-s11-value" type="button">0</button><input id="ui-slider-s11-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s11-name ui-slider-s11-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+          <section class="slider-control"><button id="ui-slider-s12-name" type="button">Slider 12</button><button id="ui-slider-s12-value" type="button">0</button><input id="ui-slider-s12-input" type="range" min="0" max="100" value="0" aria-labelledby="ui-slider-s12-name ui-slider-s12-value">
+            <div class="dual-rail">
+              <span tabindex="0" role="slider"></span><span tabindex="0" role="slider"></span>
+            </div>
+          </section>
+        </section>
+
+        <section id="ui-toggles" class="toggle-bank is-hidden" aria-label="Toggles">
+          <button id="ui-toggle-t01" type="button" aria-pressed="false"><span class="toggle-name">Toggle 1</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+          <button id="ui-toggle-t02" type="button" aria-pressed="false"><span class="toggle-name">Toggle 2</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+          <button id="ui-toggle-t03" type="button" aria-pressed="false"><span class="toggle-name">Toggle 3</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+          <button id="ui-toggle-t04" type="button" aria-pressed="false"><span class="toggle-name">Toggle 4</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+          <button id="ui-toggle-t05" type="button" aria-pressed="false"><span class="toggle-name">Toggle 5</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+          <button id="ui-toggle-t06" type="button" aria-pressed="false"><span class="toggle-name">Toggle 6</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+          <button id="ui-toggle-t07" type="button" aria-pressed="false"><span class="toggle-name">Toggle 7</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+          <button id="ui-toggle-t08" type="button" aria-pressed="false"><span class="toggle-name">Toggle 8</span><span class="toggle-indicator" aria-hidden="true"></span></button>
+        </section>
+          <input id="ui-project-name" class="project-name is-hidden" type="text" placeholder="project name" aria-label="Project name">
+        </section>
+
+        <!-- One fixed wave-drawing control: lower eight grid rows, full width. -->
+        <section id="ui-drawn-envelope" class="drawn-envelope is-hidden" aria-label="Wave drawing control">
+          <canvas id="ui-drawn-envelope-canvas" class="drawn-envelope-canvas"></canvas>
+          <canvas id="ui-response-cache" hidden aria-hidden="true"></canvas>
+          <span id="ui-drawn-envelope-start" class="drawn-envelope-anchor" aria-hidden="true"></span>
+          <span id="ui-drawn-envelope-end" class="drawn-envelope-anchor" aria-hidden="true"></span>
+        </section>
+
+        <iframe id="ui-help" class="help is-hidden" title="interPhace manual" src="./manual.html"></iframe>
+
+        <!-- Fixed auxiliary controls. Recipes may show, hide, label, and color them. -->
+        <section id="ui-auxiliary-controls" class="auxiliary-controls" aria-label="Auxiliary controls">
+          <span id="ui-snapshots-label" class="snapshots-label is-hidden">SNAPSHOTS</span>
+        </section>
+      </section>
+
+      <!-- Fixed splash visual. Recipes only show or hide it. -->
+      <section id="ui-splash" class="splash is-hidden" aria-label="interPhace splash screen">
+        <span class="splash-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use href="#icon-phace"/></svg>
+        </span>
+        <span class="splash-text">interPhace</span>
+      </section>
+
+      <nav class="bottom-row" aria-label="Phace navigation">
+        <button id="ui-bottom-b01" class="color-ip-white" type="button" data-display-target="iP-b1-p1">
+          <span class="bottom-icon is-hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><use></use></svg>
+            <span class="bottom-page-number is-hidden"></span>
+          </span>
+          <span class="bottom-label">iP</span>
+        </button>
+        <button id="ui-bottom-b02" class="color-sp-accent" type="button" data-display-target="sP-b1-p1fm">
+          <span class="bottom-icon is-hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><use></use></svg>
+            <span class="bottom-page-number is-hidden"></span>
+          </span>
+          <span class="bottom-label">sP</span>
+        </button>
+        <button id="ui-bottom-b03" class="color-ap-orange" type="button" data-display-target="aP-b1-p1">
+          <span class="bottom-icon is-hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><use></use></svg>
+            <span class="bottom-page-number is-hidden"></span>
+          </span>
+          <span class="bottom-label">aP</span>
+        </button>
+        <button id="ui-bottom-b04" class="color-dp-kick-red" type="button" data-display-target="dP-b1-p1">
+          <span class="bottom-icon is-hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><use></use></svg>
+            <span class="bottom-page-number is-hidden"></span>
+          </span>
+          <span class="bottom-label">dP</span>
+        </button>
+        <button id="ui-bottom-b05" class="color-np-purple" type="button" data-display-target="nP-b1-p1">
+          <span class="bottom-icon is-hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><use></use></svg>
+            <span class="bottom-page-number is-hidden"></span>
+          </span>
+          <span class="bottom-label">nP</span>
+        </button>
+        <button id="ui-bottom-b06" class="color-dnp-mint" type="button" data-display-target="dnP-b1-p1">
+          <span class="bottom-icon is-hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><use></use></svg>
+            <span class="bottom-page-number is-hidden"></span>
+          </span>
+          <span class="bottom-label">dnP</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- One fixed modal shared by grid editors. -->
+    <dialog id="ui-modal" aria-label="Step editor">
+      <div id="ui-modal-content">
+        <output id="ui-modal-display" class="is-hidden"></output>
+        <div id="ui-modal-grid" class="grid is-hidden" aria-label="Step choices">
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+          <button type="button" class="is-hidden"></button>
+        </div>
+        <section id="ui-modal-slider-1" class="slider-control is-hidden">
+          <span id="ui-modal-label-1"></span><output></output>
+          <input type="range" aria-labelledby="ui-modal-label-1" min="0" max="100" step="1">
+        </section>
+        <section id="ui-modal-slider-2" class="slider-control is-hidden">
+          <span id="ui-modal-label-2"></span><output></output>
+          <input type="range" aria-labelledby="ui-modal-label-2" min="0" max="100" step="1">
+        </section>
+      </div>
+    </dialog>
+
+    <script src="./recipe-registry.js"></script>
+    <script src="./pages/iP-b0-p0.js"></script>
+    <script src="./pages/iP-b1-p1.js"></script>
+    <script src="./pages/iP-b2-p1.js"></script>
+    <script src="./pages/iP-b4-p1.js"></script>
+    <script src="./pages/iP-b5-p1.js"></script>
+    <script src="./pages/iP-b6-p1.js"></script>
+    <script src="./pages/nP-b1-p1.js"></script>
+    <script src="./pages/nP-b2-p1.js"></script>
+    <script src="./pages/nP-b3-p1.js"></script>
+    <script src="./pages/nP-b4-p1.js"></script>
+    <script src="./pages/nP-b6-p1.js"></script>
+    <script src="./pages/dnP-b1-p1.js"></script>
+    <script src="./pages/dnP-b2-p1.js"></script>
+    <script src="./pages/dnP-b3-p1.js"></script>
+    <script src="./pages/dnP-b4-p1.js"></script>
+    <script src="./pages/dnP-b6-p1.js"></script>
+    <script src="./pages/arp-generator.js"></script>
+    <script src="./pages/arp-navigation.js"></script>
+    <script src="./pages/arp-ideas.js"></script>
+    <script src="./pages/aP-b1-p1.js"></script>
+    <script src="./pages/aP-b1-p2.js"></script>
+    <script src="./pages/aP-b1-p3.js"></script>
+    <script src="./pages/aP-b1-p4.js"></script>
+    <script src="./pages/aP-b2-p1.js"></script>
+    <script src="./pages/aP-b2-p2.js"></script>
+    <script src="./pages/aP-b2-p3.js"></script>
+    <script src="./pages/aP-b2-p4.js"></script>
+    <script src="./pages/aP-b3-p1c.js"></script>
+    <script src="./pages/aP-b3-p1g.js"></script>
+    <script src="./pages/aP-b3-p1v.js"></script>
+    <script src="./pages/aP-b3-p2c.js"></script>
+    <script src="./pages/aP-b3-p2g.js"></script>
+    <script src="./pages/aP-b3-p2v.js"></script>
+    <script src="./pages/aP-b3-p3c.js"></script>
+    <script src="./pages/aP-b3-p3g.js"></script>
+    <script src="./pages/aP-b3-p3v.js"></script>
+    <script src="./pages/aP-b3-p4c.js"></script>
+    <script src="./pages/aP-b3-p4g.js"></script>
+    <script src="./pages/aP-b3-p4v.js"></script>
+    <script src="./pages/arp-performance.js"></script>
+    <script src="./pages/aP-b6-p1.js"></script>
+    <script src="./pages/drum-pattern-generator.js"></script>
+    <script src="./pages/drum-navigation.js"></script>
+    <script src="./pages/dP-b1-p1.js"></script>
+    <script src="./pages/dP-b1-p2.js"></script>
+    <script src="./pages/dP-b1-p3.js"></script>
+    <script src="./pages/dP-b2-p1.js"></script>
+    <script src="./pages/dP-b2-p2.js"></script>
+    <script src="./pages/dP-b2-p3.js"></script>
+    <script src="./pages/dP-b3-p1c.js"></script>
+    <script src="./pages/dP-b3-p1r.js"></script>
+    <script src="./pages/dP-b3-p1v.js"></script>
+    <script src="./pages/dP-b3-p2c.js"></script>
+    <script src="./pages/dP-b3-p2r.js"></script>
+    <script src="./pages/dP-b3-p2v.js"></script>
+    <script src="./pages/dP-b3-p3c.js"></script>
+    <script src="./pages/dP-b3-p3r.js"></script>
+    <script src="./pages/dP-b3-p3v.js"></script>
+    <script src="./pages/dP-b6-p1.js"></script>
+    <script src="./pages/synth-state.js"></script>
+    <script src="./pages/pretty-generator.js"></script>
+    <script src="./pages/synth-navigation.js"></script>
+    <script src="./pages/sP-b1-p1fm.js"></script>
+    <script src="./pages/sP-b1-p1py.js"></script>
+    <script src="./pages/sP-b1-p2fm.js"></script>
+    <script src="./pages/sP-b1-p2py.js"></script>
+    <script src="./pages/sP-b1-p3.js"></script>
+    <script src="./delay.js"></script>
+    <script src="./convolution.js"></script>
+    <script src="./reverb.js"></script>
+    <script src="./width.js"></script>
+    <script src="./chorus.js"></script>
+    <script src="./detune.js"></script>
+    <script src="./bit-crush.js"></script>
+    <script src="./pages/sP-b2-p1.js"></script>
+    <script src="./pages/sP-b2-p2.js"></script>
+    <script src="./pages/sP-b2-p1er.js"></script>
+    <script src="./pages/effect-editor.js"></script>
+    <script src="./pages/sP-b3-p1.js"></script>
+    <script src="./pages/synth-eq-tables.js"></script>
+    <script src="./pages/sP-b3-p2.js"></script>
+    <script src="./pages/sP-b3-p3.js"></script>
+    <script src="./pages/sP-b3-p4.js"></script>
+    <script src="./pages/sP-b4-p1fm.js"></script>
+    <script src="./pages/sP-b4-p1py.js"></script>
+    <script src="./pages/sP-b4-p2fm.js"></script>
+    <script src="./pages/sP-b4-p2py.js"></script>
+    <script src="./pages/sP-b4-p3fm.js"></script>
+    <script src="./pages/sP-b6-p1.js"></script>
+    <script src="./pages/other-displays.js"></script>
+    <script src="./drawn-envelope.js"></script>
+    <a id="ui-project-download" hidden></a>
+    <input id="ui-project-file" type="file" accept=".zip,.json,application/zip,application/json" hidden>
+    <script src="./snapshots.js"></script>
+    <script src="./drum-glue.js"></script>
+    <script src="./wav-export.js"></script>
+    <script src="./project-zip.js"></script>
+    <script src="./project-files.js"></script>
+    <script src="./step-editor.js"></script>
+    <script src="./audio-scheduling.js"></script>
+    <script src="./audio-cache.js"></script>
+    <script src="./drum-audio.js"></script>
+    <script src="./bed-processors.js"></script>
+    <script src="./bed-audio.js"></script>
+    <script src="./bed-export.js"></script>
+    <script src="./fm-personality.js"></script>
+    <script src="./fm-texture.js"></script>
+    <script src="./pretty-audio.js"></script>
+    <script src="./saturation.js"></script>
+
+    <script src="./dual-slider.js"></script>
+    <script src="./eq-view.js"></script>
+    <script src="./synth-eq.js"></script>
+    <script src="./synth-effects.js"></script>
+    <script src="./synth-audio.js"></script>
+    <script src="./synth-export.js"></script>
+    <script src="./arp-audio.js"></script>
+    <script src="./sequence-audio.js"></script>
+    <script src="./transport.js"></script>
+    <script src="./melody-export.js"></script>
+    <script src="./display.js"></script>
+  </body>
+</html>

@@ -1,0 +1,670 @@
+/*
+  Fixed interPhace chassis, rebuilt from Build 178's geometry.
+  Recipes may change only visibility, content, state, bindings, actions, and
+  approved color tokens. They never change the geometry declared here.
+*/
+:root {
+  --ui-page: #090b0d;
+  --ui-panel: #0c0f12;
+  --ui-line: #293039;
+  --ui-muted: #8da2b7;
+  --ui-ink: #ecf2f8;
+  --ui-topbar-divider: #1d232a;
+  --ui-grid-hover-border: #506071;
+  --ui-slider-surface: #090b0d18;
+  --ui-slider-track: #253029;
+  --ui-toggle-surface: #090b0d33;
+  --ui-toggle-unlit-highlight: #151b21;
+  --ui-toggle-unlit-base: #0a0d10;
+  --ui-toggle-inset-highlight: #ffffff12;
+  --ui-toggle-inset-shadow: #000b;
+  --ui-splash-glow-near: #ffffff66;
+  --ui-splash-glow-far: #ffffff2b;
+  --ui-bottom-button-hover: #0e1511;
+  --ui-modal-shadow: #0009;
+  --ui-modal-backdrop: rgb(0 0 0 / .45);
+  /* The only recipe-selectable colors. Never use raw colors in a recipe. */
+  --color-ip-white: #fff;
+  --color-page-title: #d6d6d6;
+  --color-sp-fm-blue: #00aaff;
+  --color-sp-pretty-pink: #ff5aa9;
+  --color-ap-orange: #d98245;
+  --color-dp-kick-red: #ff4b4b;
+  --color-dp-snare-green: #4ee26b;
+  --color-dp-hat-yellow: #f1d74c;
+  --color-np-purple: #a56cff;
+  --color-dnp-mint: #66e0b3;
+  --ui-control-color: var(--color-ip-white);
+  --ui-font: Arial, Helvetica, sans-serif;
+  --ui-weight-control: 650;
+  --ui-slider-label-size: clamp(9px, 1.05vw, 13px);
+  --ui-control-inline-pad: clamp(1px, 0.7vw, 16px);
+  --envelope-inline-inset: 14px;
+  --ui-slider-inline-pad: clamp(2px, .35vw, 6px);
+  --ui-control-span: 90%;
+  --ui-slider-control-height: 44px;
+  --ui-toggle-control-height: 20px;
+  --ui-control-stack-gap: 6px;
+  --ui-slider-track-offset: -5px;
+}
+
+*, *::before, *::after { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--ui-page); color: var(--ui-ink); font-family: var(--ui-font); letter-spacing: .035em; }
+.template-preview, .template-preview body, .template-preview iframe {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: var(--ui-page);
+}
+.template-preview iframe { display: block; }
+
+button, input { font: inherit; }
+button { color: inherit; }
+
+.ui-shell {
+  width: min(1180px, calc(100vw - clamp(16px, 3vw, 44px)));
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(8px, 2vh, 18px) 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(8px, 1.8vh, 20px);
+}
+
+.topbar {
+  min-height: 38px;
+  height: clamp(38px, 6vh, 52px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--ui-topbar-divider);
+}
+
+.nameplate {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ui-control-color);
+  font-size: clamp(11px, 1.4vw, 16px);
+  font-weight: var(--ui-weight-control);
+  letter-spacing: inherit;
+}
+.nameplate--left { justify-self: start; }
+.nameplate--right { justify-self: end; color: var(--color-ip-white); }
+
+.transport {
+  width: clamp(34px, 4.6vh, 44px);
+  height: clamp(34px, 4.6vh, 44px);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ui-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ui-control-color);
+  cursor: pointer;
+}
+.transport:hover { border-color: var(--ui-control-color); box-shadow: 0 0 18px color-mix(in srgb, var(--ui-control-color) 25%, transparent); }
+
+.control-stage {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(18px, 2.6vw, 30px) minmax(0, 1fr);
+  gap: clamp(7px, 1.5vw, 18px);
+}
+/* The manual occupies the control stage and scrolls inside its own document. */
+.help {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  display: block;
+}
+.manual-body {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-grid-hover-border) var(--ui-page);
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+.manual-body, .manual-body * { user-select: text; -webkit-user-select: text; }
+.manual {
+  overflow-wrap: anywhere;
+  width: min(72ch, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 1.25rem 0 2rem;
+}
+.manual h1 { margin: 0 0 .75rem; font-size: 1.5rem; }
+.manual h2 { font-size: 1.2rem; color: var(--ui-control-color); }
+.manual a { color: var(--ui-control-color); text-underline-offset: .18em; }
+.manual a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.manual nav { display: grid; gap: .75rem; }
+.manual nav div { display: flex; flex-wrap: wrap; }
+.manual nav a { margin: .25rem 1rem 0 0; }
+.manual nav strong { flex-basis: 100%; color: var(--ui-muted); font-size: .9rem; }
+.manual dd strong { color: var(--ui-ink); }
+.manual section { margin: 1.5rem 0; padding-top: .5rem; border-top: 1px solid var(--ui-line); }
+.manual dt { font-weight: var(--ui-weight-control); }
+.manual dd { margin: 0 0 .75rem; color: var(--ui-muted); }
+
+.row-labels, .grid {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(16, minmax(0, 1fr));
+  gap: clamp(2px, .55vh, 5px);
+}
+.row-labels { align-items: center; color: var(--ui-muted); font-size: clamp(9px, 1vw, 12px); text-align: right; }
+.row-labels button { min-height: 0; border: 0; background: transparent; color: inherit; font-size: inherit; text-align: right; }
+.grid { grid-column: 2; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.grid button {
+  min-width: 0;
+  min-height: 0;
+  appearance: none;
+  border: 1px solid var(--ui-line);
+  border-radius: clamp(2px, .5vw, 5px);
+  background: var(--ui-panel);
+  color: var(--ui-control-color);
+  cursor: pointer;
+  transition: background .12s, border-color .12s, box-shadow .12s;
+  background-image: var(--step-markers, none);
+}
+.grid button:hover { border-color: var(--ui-grid-hover-border); }
+
+.control-stack {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--ui-control-span);
+  padding: clamp(2px, .4vh, 5px) var(--ui-control-inline-pad);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-control-stack-gap);
+  pointer-events: none;
+}
+[data-display-location="template-all"] .control-stack {
+  z-index: 5;
+  height: 100%;
+  overflow-y: auto;
+}
+.slider-bank, .toggle-bank { display: contents; }
+.main-title {
+  flex: 0 0 auto;
+  margin: 0 0 clamp(12px, 1.8vh, 20px);
+  color: var(--ui-control-color);
+  font-size: clamp(10px, 1.2vw, 14px);
+  font-weight: var(--ui-weight-control);
+  text-shadow: 0 1px 2px var(--ui-page);
+  pointer-events: none;
+}
+.slider-control {
+  --knob-size: clamp(14px, 1.7vw, 19px);
+  --knob-border: 2px solid var(--ui-control-color);
+  --knob-glow: 0 0 9px color-mix(in srgb, var(--ui-control-color) 58%, transparent);
+  --knob-focus: 1px solid white;
+  --knob-focus-offset: 3px;
+  flex: 0 0 var(--ui-slider-control-height);
+  height: var(--ui-slider-control-height);
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(14px, 1fr);
+  align-items: end;
+  gap: clamp(1px, .3vh, 4px) 14px;
+  padding: 0 var(--ui-slider-inline-pad);
+  background: var(--ui-slider-surface);
+  pointer-events: auto;
+}
+.slider-bank button {
+  align-self: end;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--ui-control-color);
+  font-size: var(--ui-slider-label-size);
+  font-weight: var(--ui-weight-control);
+  cursor: pointer;
+}
+.slider-bank button:first-child { justify-self: start; text-align: left; }
+.slider-bank button[data-other-label] { white-space: nowrap; }
+.slider-bank button[data-other-label] span { pointer-events: none; opacity: .45; }
+.slider-bank button[data-other-label] span:first-child { opacity: .30; }
+.slider-bank button:nth-child(2) { justify-self: end; text-align: right; }
+.slider-control.is-slider-dimmed { opacity: .5; }
+.slider-control.is-preset-modified button:nth-child(2) { opacity: .5; }
+.slider-control input[type="range"], .dual-rail { cursor: pointer; }
+:is(.slider-bank, #ui-modal) input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2px;
+  margin: 0;
+  align-self: center;
+  appearance: none;
+  border-radius: 9px;
+  transform: translateY(var(--ui-slider-track-offset));
+  background: var(--ui-slider-track);
+}
+/* Vendor thumb selectors must stay in separate rules. */
+.slider-control input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--knob-size);
+  height: var(--knob-size);
+  border: var(--knob-border);
+  border-radius: 50%;
+  background: var(--ui-page);
+  box-shadow: var(--knob-glow);
+  cursor: pointer;
+}
+.slider-control input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--knob-size);
+  height: var(--knob-size);
+  border: var(--knob-border);
+  border-radius: 50%;
+  background: var(--ui-page);
+  box-shadow: var(--knob-glow);
+  cursor: pointer;
+}
+
+.toggle-bank button {
+  flex: 0 0 var(--ui-toggle-control-height);
+  height: var(--ui-toggle-control-height);
+  min-height: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: var(--ui-toggle-surface);
+  color: var(--ui-ink);
+  padding: 0 clamp(2px, .35vw, 6px);
+  cursor: pointer;
+  pointer-events: auto;
+  font-size: clamp(9px, 1.05vw, 13px);
+  font-weight: var(--ui-weight-control);
+}
+.toggle-indicator {
+  width: clamp(14px, 1.5vw, 18px);
+  height: clamp(14px, 1.5vw, 18px);
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--ui-control-color) 42%, var(--ui-line));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--ui-toggle-unlit-highlight) 0, var(--ui-toggle-unlit-base) 68%);
+  box-shadow: inset 0 1px 1px var(--ui-toggle-inset-highlight), inset 0 -1px 2px var(--ui-toggle-inset-shadow);
+}
+.toggle-bank button.is-toggle-active .toggle-indicator {
+  border-color: var(--ui-control-color);
+  background: radial-gradient(circle at center, var(--ui-control-color) 0 28%, transparent 33%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ui-control-color) 65%, transparent);
+}
+
+/* Fixed wave drawer: the lower eight rows of the persistent 16-row field. */
+.drawn-envelope {
+  --envelope-block-inset: 17px;
+  position: absolute;
+  z-index: 4;
+  top: calc(50% + 2px); right:0; bottom:0; left:0;
+  overflow: hidden;
+  touch-action: none;
+  color: var(--ui-control-color);
+}
+.drawn-envelope-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+.drawn-envelope-anchor {
+  position: absolute;
+  bottom: var(--envelope-block-inset);
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ui-control-color);
+  border-radius: 50%;
+  background: var(--ui-page);
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+#ui-drawn-envelope-start { left: var(--envelope-inline-inset); }
+#ui-drawn-envelope-end { left: calc(100% - var(--envelope-inline-inset)); }
+
+/* These are permanent chassis controls, not display-specific additions. */
+.auxiliary-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.project-name {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: clamp(180px, 28vw, 350px);
+  max-width: 100%;
+  height: clamp(34px, 4.6vh, 44px);
+  border: 1px solid var(--ui-line);
+  border-radius: clamp(3px, .55vw, 6px);
+  background: var(--ui-panel);
+  color: var(--ui-control-color);
+  padding: 0 11px;
+  outline: none;
+  pointer-events: auto;
+}
+.project-name:focus { border-color: var(--ui-control-color); box-shadow: 0 0 10px color-mix(in srgb, var(--ui-control-color) 28%, transparent); }
+.snapshots-label {
+  position: absolute;
+  top: calc(87.5% - 1.2em);
+  left: calc(clamp(18px, 2.6vw, 30px) + clamp(7px, 1.5vw, 18px));
+  color: var(--ui-control-color);
+  font-size: clamp(9px, 1.05vw, 13px);
+  font-weight: var(--ui-weight-control);
+  pointer-events: none;
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  color: var(--color-ip-white);
+  font-size: clamp(30px, 8vw, 54px);
+  font-weight: var(--ui-weight-control);
+  letter-spacing: -.05em;
+  line-height: 1;
+  pointer-events: none;
+}
+.phace-core { opacity: var(--phace-core-opacity, 1); }
+.splash-mark {
+  --phace-core-opacity: 0;
+  position: absolute;
+  width: min(54vw, 540px);
+  aspect-ratio: 1;
+  opacity: .04;
+  animation: splash-mark-spin 52s linear infinite;
+}
+.splash-mark svg { width: 100%; height: 100%; fill: none; stroke-width: 1.25; }
+.splash-text { position: relative; z-index: 1; text-shadow: 0 0 8px var(--ui-splash-glow-near), 0 0 24px var(--ui-splash-glow-far); }
+.splash.is-active { animation: splash-settle 620ms cubic-bezier(.18, .85, .25, 1) both; }
+@keyframes splash-settle { 0% { transform: scale(.92); } 62% { transform: scale(1.075); } 100% { transform: scale(1); } }
+@keyframes splash-mark-spin { to { transform: rotate(-360deg); } }
+
+.bottom-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(3px, .7vw, 8px);
+  height: clamp(46px, 8.5vh, 68px);
+}
+.bottom-row button {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  border: 1px solid var(--ui-line);
+  border-radius: clamp(3px, .55vw, 6px);
+  background: var(--ui-panel);
+  color: var(--ui-muted);
+  cursor: pointer;
+  overflow: hidden;
+  font-size: clamp(12px, 1.35vw, 15px);
+  font-weight: var(--ui-weight-control);
+}
+.bottom-row button:enabled:hover { background-color: var(--ui-bottom-button-hover); }
+.bottom-row button.is-display-active {
+  border-color: var(--ui-control-color);
+  color: var(--ui-control-color);
+  box-shadow: none;
+}
+.bottom-row button:disabled { cursor: default; opacity: .55; }
+.bottom-row.is-phace-selector button { border-bottom: 3px solid var(--ui-control-color); }
+.icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bottom-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-control-color);
+}
+.bottom-icon svg {
+  width: clamp(18px, 2vw, 25px);
+  height: clamp(18px, 2vw, 25px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Recipe color tokens. These are the sole allowed control-color assignments. */
+.color-ip-white { --ui-control-color: var(--color-ip-white); }
+.color-page-title { --ui-control-color: var(--color-page-title); }
+.color-sp-fm-blue { --ui-control-color: var(--color-sp-fm-blue); }
+.color-sp-accent { --ui-control-color: var(--color-sp-fm-blue); }
+[data-synth-engine="pretty"] .color-sp-accent { --ui-control-color: var(--color-sp-pretty-pink); }
+.color-ap-orange { --ui-control-color: var(--color-ap-orange); }
+.color-dp-kick-red { --ui-control-color: var(--color-dp-kick-red); }
+.color-dp-snare-green { --ui-control-color: var(--color-dp-snare-green); }
+.color-dp-hat-yellow { --ui-control-color: var(--color-dp-hat-yellow); }
+.color-np-purple { --ui-control-color: var(--color-np-purple); }
+.color-dnp-mint { --ui-control-color: var(--color-dnp-mint); }
+
+button:focus-visible, input:focus-visible { outline: 2px solid var(--ui-control-color); outline-offset: 2px; }
+
+/* Move keyboard focus to the knob. Keep the track outline as a
+   fallback in browsers without a supported thumb selector. */
+@supports selector(input:focus-visible::-webkit-slider-thumb) or selector(input:focus-visible::-moz-range-thumb) {
+  .slider-control input[type="range"]:focus-visible { outline: none; }
+}
+.slider-control input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: var(--knob-focus);
+  outline-offset: var(--knob-focus-offset);
+}
+.slider-control input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: var(--knob-focus);
+  outline-offset: var(--knob-focus-offset);
+}
+.dual-rail span:focus-visible {
+  outline: var(--knob-focus);
+  outline-offset: var(--knob-focus-offset);
+}
+
+/* The modal is one container. It creates no additional grid-cell controls. */
+#ui-modal {
+  position: fixed;
+  z-index: 50;
+  height: fit-content;
+  inset: 0;
+  margin: auto;
+  overflow: auto;
+  width: min(640px, calc(100vw - clamp(24px, 6vw, 72px)));
+  max-height: calc(100dvh - clamp(24px, 6vw, 72px));
+  border: 1px solid var(--ui-line);
+  border-radius: clamp(4px, .8vw, 8px);
+  background: var(--ui-page);
+  color: var(--ui-ink);
+  box-shadow: 0 18px 60px var(--ui-modal-shadow), 0 0 0 100vmax var(--ui-modal-backdrop);
+}
+#ui-modal-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(10px, 2vh, 20px);
+}
+/* One fixed readout slot. Fitting text never moves the controls below it. */
+#ui-modal-display {
+  --readout-size: clamp(36px, 10vw, 82px);
+  --readout-height: calc(var(--readout-size) * 1.15);
+  height: var(--readout-height);
+  line-height: var(--readout-height);
+  min-width: 0;
+  color: var(--ui-control-color);
+  font-size: calc(var(--readout-size) * var(--readout-fit, 1));
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+#ui-modal-display:focus-visible { outline: 2px solid var(--ui-control-color); outline-offset: 2px; }
+#ui-modal-grid {
+  grid-column: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: clamp(38px, 8vh, 64px);
+}
+#ui-modal .is-original-value { opacity: .54; }
+#ui-modal .slider-control span[data-reference]::after {
+  content: "  ·  " attr(data-reference);
+  opacity: .54;
+}
+#ui-modal-grid button.has-step-value {
+  background-color: color-mix(in srgb, var(--ui-control-color) 12%, var(--ui-page));
+}
+#ui-modal-grid button[aria-pressed] { touch-action: none; }
+#ui-modal-grid button:disabled { opacity: .4; cursor: default; }
+#ui-modal .slider-control {
+  color: var(--ui-control-color);
+  font-size: var(--ui-slider-label-size);
+  font-weight: var(--ui-weight-control);
+}
+#ui-modal .slider-control output { text-align: right; }
+#ui-modal.is-direct-edit { pointer-events: none; }
+#ui-grid.has-step-editor, #ui-modal input { touch-action: none; }
+
+.is-hidden { display: none !important; }
+.grid button.is-grid-cell-hidden, .row-labels button.is-row-label-hidden { visibility: hidden; pointer-events: none; }
+.grid button.is-grid-cell-on { border-color: color-mix(in srgb, var(--ui-control-color) var(--step-brightness, 100%), var(--ui-line)); }
+.grid button.is-grid-cell-dim { border-color: color-mix(in srgb, var(--ui-control-color) var(--step-brightness, 45%), var(--ui-line)); }
+
+/* Keep the arrangement lane colors visible before a bar is assigned. */
+:is([data-display-location^="iP-b1-p"], [data-display-location^="iP-b3-p"]) #ui-grid button:not(:nth-child(8n + 7), :nth-child(8n)) {
+  border-color: var(--ui-control-color);
+}
+
+.grid button.has-grid-divider:not(.is-grid-cell-on) { border-bottom-color: var(--color-ip-white); }
+
+/* Press feedback for controls that declare a hold action. */
+button[data-press-fill] {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--ui-control-color) 25%, transparent),
+    color-mix(in srgb, var(--ui-control-color) 25%, transparent)
+  );
+  background-repeat: no-repeat;
+}
+button[data-press-fill="two"] {
+  animation: grid-hold-fill calc(var(--press-hold-duration) - var(--press-fill-delay)) linear var(--press-fill-delay) both;
+}
+button[data-press-fill="three"] {
+  animation:
+    grid-hold-fill-down calc(var(--press-hold-duration) - var(--press-fill-delay)) linear var(--press-fill-delay) both,
+    grid-hold-empty var(--press-hold-duration) linear var(--press-hold-duration) forwards;
+}
+@keyframes grid-hold-fill {
+  from { background-size: 0 100%; }
+  to { background-size: 100% 100%; }
+}
+@keyframes grid-hold-fill-down {
+  from { background-size: 100% 0; }
+  to { background-size: 100% 100%; }
+}
+@keyframes grid-hold-empty {
+  from { background-size: 100% 100%; }
+  to { background-size: 0 100%; }
+}
+
+#ui-grid button.has-step-border-top { border-top-color: var(--step-border-top); }
+#ui-grid button.has-step-border-bottom { border-bottom-color: var(--step-border-bottom); }
+
+#ui-grid button.is-playhead {
+  background-color: color-mix(in srgb, var(--ui-control-color) 42%, transparent);
+}
+
+#ui-grid-labels button.is-playhead {
+  box-shadow: inset 2px 0 var(--color-ip-white);
+  color: var(--color-ip-white);
+}
+
+.main-title[role="button"] { pointer-events: auto; align-self: flex-start; cursor: pointer; }
+.main-title[role="button"]:hover, .main-title[role="button"]:focus-visible { text-decoration: underline; }
+[data-display-location="sP-b2-p1er"] #ui-grid button {
+  font-size: clamp(9px, 1.26vw, 16px);
+  letter-spacing: normal;
+  padding: 0 1px;
+  overflow-wrap: anywhere;
+}
+[data-display-location="sP-b2-p1er"] #ui-grid .is-grid-cell-dim { opacity: .62; }
+[data-display-location="sP-b2-p1er"] #ui-grid .is-routing-focus {
+  background: var(--ui-control-color);
+  color: var(--ui-page);
+  opacity: 1;
+}
+
+/* Both modes reuse the two permanent label buttons in each slot.
+   Align the shared track with the plot, independent of viewport padding. */
+.slider-control.is-dual > input, .eq-view .drawn-envelope-anchor { display:none }
+.dual-rail { display:none }
+.slider-control.is-dual > .dual-rail {
+  display:block; position:relative; grid-column:1/-1; align-self:center; height:22px;
+  margin:0 calc(var(--envelope-inline-inset) - var(--ui-control-inline-pad) - var(--ui-slider-inline-pad));
+  transform:translateY(var(--ui-slider-track-offset));
+  touch-action:none;
+}
+.dual-rail::before {
+  content:""; position:absolute; top:calc(50% - 1px); left:0; right:0; height:2px;
+  background:linear-gradient(to right,var(--ui-slider-track) var(--start),var(--ui-control-color) var(--start) var(--end),var(--ui-slider-track) var(--end));
+}
+.dual-rail span {
+  position:absolute; left:var(--start); top:50%; transform:translate(-50%,-50%);
+  box-sizing: border-box;
+  width: var(--knob-size);
+  height: var(--knob-size);
+  border: var(--knob-border);
+  border-radius: 50%;
+  background: var(--ui-page);
+  box-shadow: var(--knob-glow);
+}
+.dual-rail span:last-child { left:var(--end) }
+.eq-view { pointer-events:none }
+
+/* A status readout occupies one fixed slot. Text can extend over unused cells. */
+.grid button.grid-readout {
+  pointer-events: none;
+  color: var(--ui-muted);
+  background: transparent;
+  border-color: transparent;
+  white-space: nowrap;
+  overflow: visible;
+  text-align: left;
+  font-size: clamp(10px, 1.15vw, 14px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep the same physical buttons and storage addresses at both widths. */
+[data-columns="4"] #ui-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+[data-columns="4"] #ui-grid > button:nth-child(8n+5),
+[data-columns="4"] #ui-grid > button:nth-child(8n+6),
+[data-columns="4"] #ui-grid > button:nth-child(8n+7),
+[data-columns="4"] #ui-grid > button:nth-child(8n) { display:none; }
+[data-columns="4"] #ui-grid button { padding-inline: 1px; font-size:clamp(10px,3vw,14px); }
+[data-columns="4"] .project-name { font-size:16px; }
+[data-columns="4"] .row-labels button { padding:0; }
+
+/* B2 shares the lower chassis window with EQ and the envelope. */
+.idea-preview .drawn-envelope-anchor { display:none }
+.idea-preview canvas { pointer-events:none }
+#ui-shell[data-display-location^="aP-b2-"] #ui-grid button { font-size:clamp(9px,1.6vh,14px) }
+
+/* Keep mixed arrangement labels on one line. */
+#ui-shell[data-display-location^="aP-b1-"] #ui-grid button {
+  padding-inline:1px; white-space:nowrap; font-size:clamp(9px,min(1.6vh,1.2vw),14px);
+}
+[data-columns="4"] #ui-shell[data-display-location^="aP-b1-"] #ui-grid button { font-size:clamp(8px,2.45vw,13px) }

@@ -1,0 +1,41 @@
+// Run in a disposable project after the modal suite.
+(()=>{
+ const ok=(v,msg)=>{if(!v)throw Error(msg)};
+ const page=DISPLAY_RECIPES["iP-b1-p1"];
+ const names=(slot,board=page)=>{
+  const e=board.stepEditor(slot);
+  return [...new Set(Array.from({length:e.max+1},(_,i)=>e.format(i)))].filter(v=>v!==SLIDER_EMPTY_READOUT).join();
+ };
+ const key=slot=>ipSequenceStateKey(page.location,slot);
+ for(const k of [...gridState.keys()])if(/^(iP-b[13]|aP-b[12]|dP-b1)-/.test(k))gridState.delete(k);
+ parameterState.arpPlayback=true;changeDisplay(page.location,true);
+ ok(!names(2)&&!names(1),"empty sources");
+ writeDrumValue(1,"v",10,60);writeDrumValue(1,"v",124,35);
+ writeDrumValue(2,"v",1,100);writeDrumValue(3,"v",6,100);
+ ok(names(2)==="B2,B4"&&names(3)==="B1"&&names(4)===(visibleBars()>4?"B6":""),"per drum");
+ gridState.set(key(2),"B2");
+ let e=page.stepEditor(10);ok(e.format(e.values[0])==="B4","skip empty");
+ gridState.set(key(122),"B4");
+ e=DISPLAY_RECIPES["iP-b1-p2"].stepEditor(2);ok(e.format(e.values[0])==="B2","wrap pages");
+ writeDrumValue(1,"v",10,0);
+ ok(names(2)==="B2,B4"&&names(10)==="B4","existing cleared bar");
+ e=page.stepEditor(2);e.values[0]=0;e.write();ok(!gridState.has(key(2)),"clear stale");
+ const note=t=>({t,notes:[{d:0,o:0,l:1,v:75}]});
+ gridState.set(ideaKey(1),{melody:[note(8)],harmony:[note(16)],links:{harmony:[],melody:[]}});
+ placeArrangement(2,0,0,1,1,8);
+ placeArrangement(2,16,0,1,1,8,2);
+ placeArrangement(3,32,1,0,2,16);
+ placeArrangement(4,0,0,2,1,16);
+ writeArpDegrees(1,arpMelodySlot(48),[40]);
+ ok(names(1)==="M1B4,M2B2,M3B3","legacy, partial slices, harmony, missing source "+names(1));
+ gridState.set("aP-b1-p2:2:chance",0);
+ ok(names(1)==="M1B4,M3B3","zero chance");
+ gridState.set("aP-b1-p2:2:chance",1);
+ ok(names(1)==="M1B4,M2B2,M3B3","low chance");
+ gridState.set(key(1),"M2B2");
+ gridState.set(ideaKey(1),{...ideaScore(1),melody:[]});
+ ok(names(1).includes("M2B2")&&!names(9).includes("M2B2"),"edit source");
+ parameterState.arpPlayback=false;
+ ok(names(1).split(",").length===16&&!page.stepEditor(5)&&!page.stepEditor(6),"direct commands");
+ return "sequencer passed "+innerWidth;
+})();

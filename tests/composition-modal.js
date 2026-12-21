@@ -1,0 +1,103 @@
+// Disposable project only. Exercises real modal controls, live links and save/load.
+(async()=>{
+ const ok=(x,msg)=>{if(!x)throw Error(msg)}, json=JSON.stringify;
+ const p=3,board=DISPLAY_RECIPES["aP-b1-p3"];
+ const go=page=>changeDisplay(page.location,true);
+ const cell=i=>document.querySelectorAll("#ui-grid button")[i-1];
+ const inputs=[1,2].map(i=>document.querySelector("#ui-modal-slider-"+i+" input"));
+ const buttons=document.querySelectorAll("#ui-modal-grid button");
+ const move=(i,v)=>{const input=inputs[i];input.value=v;input.dispatchEvent(new Event("input",{bubbles:true}))};
+ const accept=()=>document.getElementById("ui-modal-display").click();
+ const dismiss=()=>document.body.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,cancelable:true}));
+ lastArrangementChoice=undefined;
+ go(ideaPage(2));go(board);resetArpPage(board,1,p);
+ const empty=()=>({melody:[],harmony:[],links:{melody:[],harmony:[]}});
+ const note=t=>({t,notes:[{d:0,l:1,o:0,v:75}]});
+ const names=()=>availableArrangementSources().slice(1).map(arrangementName).join(" ");
+ for(const i of [1,2,3,4])gridState.set(ideaKey(i),empty());
+ cell(1).click();ok(inputs[0].disabled&&+inputs[0].max===0,"all empty");dismiss();
+ gridState.set(ideaKey(1),{...empty(),melody:[note(0)],harmony:[note(0)]});
+ ok(names()==="A1 A1M A1H","only A1");
+ gridState.set(ideaKey(2),{...empty(),melody:[note(0)],harmony:[{t:1,notes:[],pin:true}]});
+ gridState.set(ideaKey(4),{...empty(),harmony:[note(3)]});
+ ok(names()==="A1 A1M A1H A1MA4H A2M A2MA1H A2MA4H A4H","partial slots and protected rests");
+ gridState.set(ideaKey(3),{...empty(),melody:[note(42)]});
+ ok(names().includes("A3M")===(visibleBars()===8),"hidden bars");
+ cell(1).click();ok(!inputs[0].disabled,"reenable");move(0,4);accept();
+ gridState.set(ideaKey(4),empty());
+ cell(1).click();ok(document.getElementById("ui-modal-display").textContent==="A1MA4H 1.1","retained source");dismiss();
+ cell(2).click();ok(+inputs[0].value===0,"cleared memory");dismiss();
+ resetArpPage(board,1,p);lastArrangementChoice=undefined;
+ for(const i of [1,2,3,4]){
+  const l={mood:(i-1)%3,seed:23107},a=ideaStudy(i,l);
+  gridState.set(ideaKey(i),{...a,links:{melody:[l,l],harmony:[l,l]}});
+ }
+ cell(1).click();
+ const ref=i=>arrangementAt(p,arpMelodySlot(i));
+ const audio=i=>arpToneEvents({phrase:p},i,visibleBars()*16,pitchedRoot(),ideaScale(),true);
+ const selected=i=>buttons[i].classList.contains("is-grid-cell-on");
+ const display=document.getElementById("ui-modal-display");
+ const lengthOutput=document.querySelector("#ui-modal-slider-2 output");
+ ok(selected(0)&&selected(4)&&+inputs[0].value===0&&+inputs[1].value===3&&lengthOutput.textContent==="1.0","defaults");
+ ok(+inputs[0].max===24&&+inputs[1].max===15&&buttons[2].disabled===(visibleBars()===4),"ranges");
+ ok(new Set(arrangementSources.map(arrangementName)).size===25,"distinct sources");
+ const expected="A1 A1M A1H A1MA2H A1MA3H A1MA4H A2 A2M A2H A2MA1H A2MA3H A2MA4H A3 A3M A3H A3MA1H A3MA2H A3MA4H A4 A4M A4H A4MA1H A4MA2H A4MA3H".split(" ");
+ for(let i=1;i<=24;i++){
+  move(0,i);ok(display.textContent===expected[i-1]+" 1.1","source "+i);
+ }
+ for(let i=0;i<16;i++){
+  move(1,i);ok(lengthOutput.textContent===Math.floor((i+1)/4)+"."+((i+1)%4),"duration "+i);
+ }
+ dismiss();ok(!ref(0),"untouched");
+ cell(1).click();move(0,4);move(1,15);ok(!ref(0),"staged");accept();
+ ok(cell(1).textContent==="A1MA2H1.1","mixed label "+cell(1).textContent);
+ ok(cell(1).scrollWidth<=cell(1).clientWidth+1,"mixed source label fits");
+ if(visibleBars()>4){ok(!ref(64),"four bar cap");cell(5).click();document.getElementById("ui-modal-display").click();}
+ for(let i=0;i<visibleBars();i++)ok(ref(i*16)?.bar===1+i%(ideaSize()/16),"loop");
+ const changed=structuredClone(ideaScore(1));
+ const n=changed.melody.find(e=>e.notes.length&&e.t<16);
+ const at=Math.floor(n.t+n.notes[0].o);
+ const lead=t=>audio(t).find(e=>e.part==="melody").midiNote;
+ const old=lead(at);n.notes[0].d+=2;gridState.set(ideaKey(1),changed);
+ ok(lead(at)!==old&&lead(at)===lead(at+ideaSize()),"live repeats");
+ const snap=json(captureProjectDocument());
+ importProjectDocument(JSON.parse(snap));go(board);
+ ok(ref(0).h===2&&ref(0).m===1,"project");
+ const patch=JSON.parse(json(capturePatchDocument("melody")));
+ resetArpPage(board,1,p);importProjectDocument(patch);go(board);
+ ok(ref(0).h===2&&ref(0).m===1,"patch");
+ cell(2).click();ok(+inputs[0].value===4&&selected(1)&&+inputs[1].value===3,"reopen");
+ move(0,0);accept();ok(!ref(16)&&ref(0)&&ref(32)&&!audio(16).length,"delete one");
+ cell(2).click();buttons[0].click();buttons[4].click();move(0,2);move(1,0);
+ accept();
+ ok(ref(16).steps===4&&!ref(16).h&&ref(16).m===1&&!audio(20).length,"quarter");
+ cell(arpMelodySlot(5)).click();move(0,13);move(1,1);accept();
+ ok(ref(0).steps===16&&ref(5).steps===8&&ref(32),"step split");
+ resetArpPage(board,1,p);writeArpDegrees(p,1,[40,45]);ok(audio(0).length===2,"legacy split");
+ gridState.set(compositionKey(p),{melody:[{t:1,notes:[{d:0,o:0,l:1,v:75}]}],harmony:[],links:{melody:[],harmony:[]}});ok(audio(1).length===1,"legacy composition");
+ placeArrangement(p,0,1,1,1,16);ok(!legacyDegrees(p,1).length&&!compositionParts(p,9).some(Boolean),"replace old notes");
+ resetArpPage(board,1,p);
+ const event=(t,d,l)=>({t,notes:[{d,l,o:0,v:80}]});
+ gridState.set(ideaKey(1),{melody:[event(0,0,16),event(8,3,2),event(12,4,2)],harmony:[event(0,-2,16)],links:{melody:[],harmony:[]}});
+ placeArrangement(p,0,1,1,1,16);
+ placeArrangement(p,5,1,0,1,4);
+ ok(audio(0).find(e=>e.part==="melody").gateSteps===16&&audio(0).find(e=>e.part==="harmony").gateSteps===5,"independent gates");
+ ok(audio(12).some(e=>e.part==="melody")&&compositionLabel(p,1)==="A1 1.1","melody continues");
+ cell(1).click();dismiss();cell(2).click();buttons[6].click();move(1,1);accept();
+ ok(ref(16).beat===2&&audio(16).some(e=>e.part==="harmony"&&e.gateSteps===8),"sustained second half");
+ cell(3).click();buttons[7].click();move(1,0);accept();
+ ok(ref(32).beat===3&&audio(32).some(e=>e.midiNote===ideaMidi(4))&&!audio(36).length,"last quarter");
+ cell(2).click();dismiss();cell(4).click();ok(selected(6)&&+inputs[0].value===1&&+inputs[1].value===1,"recall");
+ document.getElementById("ui-modal-display").click();ok(ref(48).beat===2&&ref(48).steps===8,"stamp");
+ importProjectDocument(JSON.parse(json(captureProjectDocument())));go(board);
+ ok(ref(32).beat===3&&ref(48).beat===2,"saved positions");
+ resetArpPage(board,1,p);
+ gridState.set(ideaKey(1),{melody:[event(16,1,4),event(24,4,4),event(28,2,4)],harmony:[event(24,-2,8)],links:{melody:[],harmony:[]}});
+ cell(arpMelodySlot(8)).click();buttons[1].click();buttons[6].click();move(0,2);move(1,1);
+ ok(display.textContent==="A1M 2.3"&&lengthOutput.textContent==="0.2","step nine readout");accept();
+ ok(Array.from({length:8},(_,i)=>audio(i).length).every(n=>!n),"silent first half");
+ ok(audio(8).length===1&&audio(8)[0].midiNote===ideaMidi(4)&&audio(12)[0].midiNote===ideaMidi(2)&&!audio(16).length,"second half only");
+ cell(arpMelodySlot(8)).click();ok(selected(1)&&selected(6)&&+inputs[0].value===2&&+inputs[1].value===1,"position recalled");dismiss();
+ generateArpMelody(board,p);ok(ref(0)&&ref(16),"generate");
+ return "arranger passed "+innerWidth;
+})();
