@@ -8,9 +8,9 @@ const notes = (root,scaleSteps,harmony,reg,spread,rate=48000) => Array.from(pitc
 },rate),f=>69+12*Math.log2(f/440));
 const major = scales[0].steps;
 const pages = {};
-new Function('DISPLAY_RECIPES','workingPageButtons','DRONE_INTERNAL_BOTTOM',read('pages/dnP-b1-p1'))(pages,()=>{},[]);
+new Function('DISPLAY_RECIPES','bedWorkingButtons',read('pages/nP-b1-p2'))(pages,()=>{});
 for (const [name,expected] of [['OCTAVES',[48,60,72,84,96]],['LUMINOUS',[60,72,79,88,98]]]) {
-  const [,harmony,count,reg,spread] = pages['dnP-b1-p1'].presets.find(p=>p.name===name).values;
+  const [,harmony,count,reg,spread] = pages['nP-b1-p2'].presets.find(p=>p.name===name).values;
   assert.equal(count,100);
   assert.deepEqual(notes(60,major,harmony,reg,spread).map(Math.round),expected);
 }

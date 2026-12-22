@@ -2,7 +2,7 @@
 
 const DISPLAY_COLOR_CLASSES = Object.freeze([
   "color-ip-white", "color-page-title", SYNTH_ACCENT_COLOR, "color-ap-orange", "color-dp-kick-red",
-  "color-dp-snare-green", "color-dp-hat-yellow", "color-np-purple", "color-dnp-mint"
+  "color-dp-snare-green", "color-dp-hat-yellow", "color-np-purple", "color-dnp-mint", "color-bp-slate"
 ]);
 // One breakpoint drives both the chassis and the musical timeline.
 // Project slots always use the original eight-column stride.
@@ -57,7 +57,7 @@ let gridRowLabelsHex = false;
 let drawnEnvelopeEditor;
 let stepEditor;
 let playback;
-const PHACE_INITIAL_DISPLAYS = Object.freeze({ iP: "iP-b1-p1", sP: "sP-b1-p1fm", aP: "aP-b1-p1", dP: "dP-b1-p1", nP: "nP-b1-p1", dnP: "dnP-b1-p1" });
+const PHACE_INITIAL_DISPLAYS = Object.freeze({ iP: "iP-b1-p1", sP: "sP-b1-p1fm", aP: "aP-b1-p1", dP: "dP-b1-p1", nP: "nP-b1-p1", bP: "bP-b1-p1" });
 const lastWorkingDisplayByPhace = Object.create(null);
 
 Object.freeze(DISPLAY_RECIPES);
@@ -99,7 +99,7 @@ function start() {
     shell.addEventListener(type, handleButtonPress);
     document.getElementById("ui-modal-grid").addEventListener(type, handleButtonPress);
   }
-  new ResizeObserver(()=>drawIdea(DISPLAY_RECIPES[activeProjectLocation()])).observe(document.getElementById("ui-drawn-envelope-canvas"));
+  new ResizeObserver(()=>drawPagePreview(DISPLAY_RECIPES[activeProjectLocation()])).observe(document.getElementById("ui-drawn-envelope-canvas"));
   drawnEnvelopeEditor = createDrawnEnvelopeEditor(document.getElementById("ui-drawn-envelope-canvas"));
   stepEditor = createStepEditor(document.getElementById("ui-modal"), document.getElementById("ui-grid"));
   indexSliderReadouts();
@@ -149,7 +149,7 @@ function clearDisplay() {
 
 const PHACE_NAMES = {
   iP: "interPhace", sP: "synthPhace", dP: "drumPhace",
-  aP: "arpPhace", nP: "noisePhace", dnP: "dronePhace"
+  aP: "arpPhace", nP: "noisePhace", bP: "bassPhace"
 };
 
 function applyRecipe(recipe) {
@@ -673,12 +673,15 @@ function clearStateScope(scope) {
 }
 
 function resetState(activePage, scope) {
+  const previousOrbit=parameterState.droneNoiseOpposedOrbit ?? true;
   clearStateScope(scope);
   for (const recipe of scope.recipes) {
     if (recipe.envelopeBinding) drawnEnvelopeEditor.restoreCurve(recipe.envelopeBinding);
     recipe.onReset?.();
   }
   changeDisplay(activePage.location, true);
+  const linked=parameterState.droneNoiseOpposedOrbit ?? true;
+  if (previousOrbit!==linked) playback?.opposedOrbitChanged?.(linked,activePage.location);
 }
 
 function resetPhace(activePage) {
@@ -694,8 +697,11 @@ function resetProject(activePage) {
 
 function resetPhaceSettings(phace) {
   const settings = DISPLAY_RECIPES[`${phace}-b6-p1`];
+  const previousOrbit=parameterState.droneNoiseOpposedOrbit ?? true;
   for (const key of pageParameterKeys(settings)) delete parameterState[key];
   changeDisplay(settings.location, true);
+  const linked=parameterState.droneNoiseOpposedOrbit ?? true;
+  if (previousOrbit!==linked) playback?.opposedOrbitChanged?.(linked,settings.location);
   settings.onStateChange?.();
 }
 
@@ -866,11 +872,11 @@ function changeDisplay(targetLocation, force = false) {
   recipe.onEnter?.();
   applyRecipe(recipe);
   const plot=document.getElementById("ui-drawn-envelope");
-  plot.classList.toggle("idea-preview",!!recipe.ideaSlot&&recipe.mode()==="phrase");
-  if(recipe.ideaSlot)drawIdea(recipe);
+  plot.classList.toggle("idea-preview",isPhrasePreview(recipe));
+  drawPagePreview(recipe);
   if(recipe.eqBand!==undefined)eqView.show(recipe.eqBand);
   playback.onDisplayChange(targetLocation);
-  const locationParts = targetLocation.match(/^(iP|sP|aP|dP|nP|dnP)-b([1-5])-/);
+  const locationParts = targetLocation.match(/^(iP|sP|aP|dP|nP|bP)-b([1-5])-/);
   if (locationParts) lastWorkingDisplayByPhace[locationParts[1]] = recipe.parentLocation ?? targetLocation;
   refreshDrumCache();
   if (targetLocation !== "iP-b0-p0") queueProjectSave();

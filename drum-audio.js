@@ -610,7 +610,7 @@ function prepareDrumGlue(context) {
 
 function createDrumAudition(context, clock) {
   const master = context.createGain();
-  master.connect(context.destination);
+  master.connect(clock.output ?? context.destination);
   let amount = drumGlueAmount();
   // Direct offline grid tests can run without loading audio modules.
   const glue = drumGlueLoads.has(context) ? new AudioWorkletNode(context, "dp-glue", {

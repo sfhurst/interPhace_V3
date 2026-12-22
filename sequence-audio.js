@@ -1,12 +1,17 @@
-// One transport bar per row. Only the active Arp/Synth lane sets the end.
+// One transport bar per row. All seven lanes participate in arrangement length.
 function sequenceCell(row,lane,mode="") {
   const page=Math.floor(row/16)+1;
   return ipSequenceStateKey("iP-b"+(mode?3:1)+"-p"+page+mode,(row%16)*8+lane+1);
 }
 function sequenceLength(){
   for(let row=IP_SEQUENCE_PAGE_COUNT*16-1;row>=0;row--)
-    for(let lane=0;lane<6;lane++)if(gridState.has(sequenceCell(row,lane)))return row+1;
+    for(let lane=0;lane<IP_SEQUENCE_LANE_COUNT;lane++)if(gridState.has(sequenceCell(row,lane)))return row+1;
   return 0;
+}
+function sequenceLaneAssigned(lane){
+  for(let row=0;row<IP_SEQUENCE_PAGE_COUNT*16;row++)
+    if(gridState.has(sequenceCell(row,lane)))return true;
+  return false;
 }
 // Prioritize the next assigned phrase, even when the song opens on drums.
 function sequencePlan(bar) {
@@ -88,7 +93,7 @@ function createSequence(context,clock){
   const passes=new Map();
   let next=0,states,previous=-1;
   function advance(index){
-    if(!index)states=Array.from({length:6},()=>({level:1}));
+    if(!index)states=Array.from({length:IP_SEQUENCE_LANE_COUNT},()=>({level:1}));
     return states.map((state,lane)=>{
       const points=sequenceEnvelope(index,lane,state);
       const value=gridState.get(sequenceCell(index,lane));
@@ -120,7 +125,7 @@ function createSequence(context,clock){
     const entry=at(bar).lanes[g.lane];
     const start=clock.stepTime(bar*16),end=clock.stepTime((bar+1)*16);
     const now=context.currentTime;
-    const edge=g.lane>=4 ? .025 : .005;
+    const edge=g.lane===4||g.lane===5 ? .025 : .005;
     const param=g.node.gain;
     const begin=Math.max(start,now);
     if(begin>=end)return;

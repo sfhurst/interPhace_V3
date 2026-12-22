@@ -475,31 +475,41 @@ function scoreEvents(stored,step,N,root,scale){
  if(stored)ideaTimelines.set(stored,{root,scale,N,steps});
  return steps[step]??[];
 }
-function drawIdea(page,position){
- if(!page?.ideaSlot||page.mode()!=="phrase"||activeProjectLocation()!==page.location)return;
+function drawPhrasePreview({events,steps:N,root,color},position){
  const canvas=document.getElementById("ui-drawn-envelope-canvas"),rect=canvas.getBoundingClientRect();
  if(!rect.width||!rect.height)return;
- const scale=devicePixelRatio||1,w=rect.width,h=rect.height,N=ideaSize();
+ const scale=devicePixelRatio||1,w=rect.width,h=rect.height;
  const ctx=canvas.getContext("2d");
  if(canvas.width!==Math.round(w*scale))canvas.width=Math.round(w*scale);
  if(canvas.height!==Math.round(h*scale))canvas.height=Math.round(h*scale);
  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
- const events=[];
- for(let i=0;i<N;i++)for(const e of ideaEvents(page.ideaSlot,i,pitchedRoot(),ideaScale()))events.push({...e,t:i+e.offset});
- const lo=Math.min(pitchedRoot()-12,...events.map(e=>e.midiNote))-2,hi=Math.max(pitchedRoot()+12,...events.map(e=>e.midiNote))+2;
+ const lo=Math.min(root-12,...events.map(e=>e.midiNote))-2,hi=Math.max(root+12,...events.map(e=>e.midiNote))+2;
  const dx=w/N,dy=h/(hi-lo);
  for(let i=0;i<N;i++){
   ctx.fillStyle=i%16===0?"#ffffff55":i%4===0?"#ffffff25":"#ffffff0b";ctx.fillRect(i*dx,0,1,h);
  }
- ctx.fillStyle=getComputedStyle(canvas).getPropertyValue("--color-ap-orange").trim()||"#ffa453";
- for(const e of events.sort((a,b)=>a.part.localeCompare(b.part))){
+ ctx.fillStyle=getComputedStyle(canvas).getPropertyValue("--"+color).trim()||"#ffffff";
+ for(const e of events.slice().sort((a,b)=>a.part.localeCompare(b.part))){
   ctx.globalAlpha=Math.min(1,.2+e.volumeMultiplier);
-  // Draw only attacks inside the displayed loop. Audio tails still ring across it.
   ctx.fillRect(e.t*dx,(hi-e.midiNote)*dy,Math.max(1,e.gateSteps*dx),Math.max(2,dy*.76));
  }
  ctx.globalAlpha=1;
  if(position!=null){ctx.fillStyle="white";ctx.fillRect(position*dx,0,1.5,h)}
  canvas.setAttribute("aria-label",N/16+" bars, "+events.length+" notes");
+}
+function drawIdea(page,position){
+ if(!page?.ideaSlot||page.mode()!=="phrase"||activeProjectLocation()!==page.location)return;
+ const root=pitchedRoot(),scale=ideaScale(),N=ideaSize(),events=[];
+ for(let i=0;i<N;i++)for(const e of ideaEvents(page.ideaSlot,i,root,scale))events.push({...e,t:i+e.offset});
+ drawPhrasePreview({events,steps:N,root,color:ARP_COLOR},position);
+}
+function isPhrasePreview(page){
+ return Boolean((page?.ideaSlot||page?.phrasePreview)&&page.mode()==="phrase");
+}
+function drawPagePreview(page,position){
+ if(!isPhrasePreview(page)||activeProjectLocation()!==page.location)return;
+ if(page.phrasePreview)drawPhrasePreview(page.phrasePreview(),position);
+ else drawIdea(page,position);
 }
 function arpIdeaWorkspace(p){
  const page=arpWorkingRecipe(2,p),key="arp.p"+p+".view";

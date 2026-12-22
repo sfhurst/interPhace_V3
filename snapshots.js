@@ -62,6 +62,7 @@ function applySnapshot(phace, saved, scope = stateScope(phace === "iP" ? undefin
     applySynthState(saved);
   } else {
     const project = phace === "iP";
+    const previousOrbit=parameterState.droneNoiseOpposedOrbit ?? true;
     clearStateScope(scope);
     for (const [key, value] of Object.entries(saved.parameters)) {
       if ((project || scope.parameterKeys.has(key)) && !(project && saved.synth && synthParameterKeys.has(key))) {
@@ -80,6 +81,8 @@ function applySnapshot(phace, saved, scope = stateScope(phace === "iP" ? undefin
     if (project && saved.synth) {
       applySynthState(saved.synth);
     }
+    const linked=parameterState.droneNoiseOpposedOrbit ?? true;
+    if (!project && previousOrbit!==linked) playback?.opposedOrbitChanged?.(linked,activeProjectLocation());
   }
 }
 

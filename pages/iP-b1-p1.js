@@ -19,7 +19,8 @@
     { label: "SNARE", color: "color-dp-snare-green", entries: bars },
     { label: "HAT", color: "color-dp-hat-yellow", entries: bars },
     { label: "DRONE", color: "color-dnp-mint", entries: ["On", ...degreeEntries] },
-    { label: "NOISE", color: "color-np-purple", entries: ["On", ...degreeEntries] }
+    { label: "NOISE", color: "color-np-purple", entries: ["On", ...degreeEntries] },
+    { label: "BASS", color: "color-bp-slate", entries: bars }
   ];
 
   function laneAt(slot, arp = parameterState.arpPlayback === true) {
@@ -44,6 +45,12 @@
     const {entries}=lane;
     if(lane===synthLane)return entries;
     const count=visibleBars(),instrument=lanes.indexOf(lane);
+    if(instrument===IP_SEQUENCE_BASS_LANE)return entries.filter((entry,bar)=>{
+      if(entry===current)return true;
+      if(bar>=count)return false;
+      for(let step=0;step<16;step++)if(bassNote(bassTimeSlot(bar*16+step)))return true;
+      return false;
+    });
     const root=pitchedRoot(),scale=projectScaleSteps(timing("scale"));
     return entries.filter((entry,index)=>{
       if(entry===current)return true;
@@ -68,7 +75,7 @@
 
   function sequencerEditor(slot, rowOffset) {
     const lane = laneAt(slot);
-    if (!lane || (slot-1)%columns>=4) return;
+    if (!lane || [4,5].includes((slot-1)%columns)) return;
     const { label } = lane;
     const index = rowOffset * columns + slot - 1;
     const key = sequencerKey(index);
@@ -105,6 +112,7 @@
   function generateSequence(page) {
     const arp=parameterState.arpPlayback===true;
     const parts=lanes.slice(0,4).map((lane,i)=>i===0&&!arp?["Step 1"]:sourceOptions(lane));
+    const bassParts=sourceOptions(lanes[IP_SEQUENCE_BASS_LANE]);
     const melodies=[1,2,3,4].map(n=>parts[0].filter(x=>x.startsWith("M"+n))).filter(a=>a.length);
     const wide=visibleBars()>4;
     const drums=parts.slice(1).some(list=>list.length);
@@ -119,13 +127,13 @@
     const number=page.rowOffset/16+1;
     for(let r=0;r<16;r++){
       const entering=r<lead,ending=r>=12;
-      for(let i=0;i<(wide?6:4);i++){
+      for(let i=0;i<(wide?IP_SEQUENCE_LANE_COUNT:4);i++){
         const slot=r*8+i+1,key=gridStateKey(page,slot);
         gridState.delete(key);clearBarAutomation(key);
-        if(entering && (intro==="ambient"?i<4:!(i>=1&&i<=3)))continue;
+        if(entering && (intro==="ambient"?(i<4||i===IP_SEQUENCE_BASS_LANE):!(i>=1&&i<=3)))continue;
         if(ending&&last==="break"&&i===2&&r<15)continue;
         if(ending&&last==="fade"&&i<4&&r>=14&&wide)continue;
-        if(i>=4){
+        if(i===4||i===5){
           gridState.set(key,"On");
           const start=intro==="drums"?lead:0;
           if(r===start && intro!=="full"){
@@ -134,11 +142,13 @@
           if(r===15&&last==="fade")gridState.set(ipSequenceStateKey("iP-b3-p"+number+"f",slot),"Fade 0 1");
           continue;
         }
-        const options=i===0&&arp?(r>=8&&r<12?other:main):parts[i];
+        const options=i===IP_SEQUENCE_BASS_LANE?bassParts:i===0&&arp?(r>=8&&r<12?other:main):parts[i];
         if(!options?.length)continue;
         const pos=r-(intro==="drums"&&i>0?0:lead);
         const offset=r>=8&&r<12&&options.length>4?4:0;
         gridState.set(key,options[offset+pos%4]??options[pos%Math.min(4,options.length)]);
+        if(i===IP_SEQUENCE_BASS_LANE&&r===15&&last==="fade")
+          gridState.set(ipSequenceStateKey("iP-b3-p"+number+"f",slot),"Fade 0 1");
       }
     }
     renderGrid(page);playback.refreshArpCache();queueProjectSave();
@@ -174,7 +184,7 @@
 
   function automationEditor(page,slot) {
     const row=page.rowOffset+Math.floor((slot-1)/columns), lane=(slot-1)%columns;
-    if(lane>=6||!gridState.has(sequenceCell(row,lane)))return;
+    if(lane>=IP_SEQUENCE_LANE_COUNT||!gridState.has(sequenceCell(row,lane)))return;
     const current=sequenceCommand(row,lane);
     const values=[current?.type??0,current?.amount??100];
     let span=current?.bars??1;
@@ -268,7 +278,7 @@
       stepEditor: (slot) => sequencerEditor(slot, rowOffset),
       stepLabel(slot,value) {
         if(value==="empty")return "";
-        return (slot-1)%columns>=4?"On":value.replace(/^Step /,"");
+        return [4,5].includes((slot-1)%columns)?"On":value.replace(/^Step /,"");
       }
     };
 

@@ -1,7 +1,7 @@
 DISPLAY_RECIPES["nP-b2-p1"] = {
   location: "nP-b2-p1", color: "color-np-purple", title: "interPhace", pageTitle: "artifact",
   matchPresets: true, presetFeedback: "selected",
-  bottomMode: "page-navigation", bottom: workingPageButtons(NOISE_INTERNAL_BOTTOM, "nP-b2-p1"),
+  bottomMode: "page-navigation", bottom: bedWorkingButtons("nP-b2-p1"),
   sliders: [
     { slot: 1, key: "noise.artifact.character", label: "CHARACTER", value: 50, min: 0, max: 100, step: 1, color: "color-np-purple" },
     { slot: 2, key: "noise.artifact.density", label: "DENSITY", value: 50, min: 0, max: 100, step: 1, color: "color-np-purple" },

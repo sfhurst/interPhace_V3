@@ -1,7 +1,7 @@
-DISPLAY_RECIPES["dnP-b4-p1"] = {
-  location: "dnP-b4-p1", color: "color-dnp-mint", title: "interPhace", pageTitle: "space",
+DISPLAY_RECIPES["nP-b4-p2"] = {
+  location: "nP-b4-p2", color: "color-dnp-mint", title: "interPhace", pageTitle: "space",
   matchPresets: true, presetFeedback: "selected",
-  bottomMode: "page-navigation", bottom: workingPageButtons(DRONE_INTERNAL_BOTTOM, "dnP-b4-p1"),
+  bottomMode: "page-navigation", bottom: bedWorkingButtons("nP-b4-p2"),
   sliders: [
     { slot: 1, key: "drone.space.width", label: "WIDTH", value: 58, min: 0, max: 100, step: 1, color: "color-dnp-mint" },
     { slot: 2, key: "drone.space.delay", label: "DELAY", value: 42, min: 0, max: 100, step: 1, color: "color-dnp-mint" },

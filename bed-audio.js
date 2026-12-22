@@ -1,9 +1,8 @@
-const BED_TRIM_DB = Object.freeze({"mixer.noise":24,"mixer.drone":18});
 const BED_CROSSFADE_SECONDS = 0.22;
 const BED_EDIT_SETTLE_SECONDS = 0.15;
 const BED_SOURCES = [
-  { phace: "nP", name: "noise", legacyBank: 5, direction: -1 },
-  { phace: "dnP", name: "drone", legacyBank: 6, direction: 1 }
+  { page: 1, name: "noise", legacyBank: 5, direction: -1 },
+  { page: 2, name: "drone", legacyBank: 6, direction: 1 }
 ];
 const bedModules = new WeakMap();
 
@@ -65,7 +64,7 @@ function createLocalBedNode(context, name, state) {
 
 function bedChannel(source) {
     const sliders = [1, 2, 3, 4].flatMap((bank) =>
-      DISPLAY_RECIPES[`${source.phace}-b${bank}-p1`].sliders.filter((slider) => !slider.preset)
+      DISPLAY_RECIPES[`nP-b${bank}-p${source.page}`].sliders.filter((slider) => !slider.preset)
         .map((slider) => ({ ...slider, legacyKey: `app${source.legacyBank}_b${bank}_p1_c${slider.slot}` })));
     const spaceMotion = sliders.find(({ legacyKey }) => legacyKey.endsWith("_b4_p1_c4"));
     return { ...source, sliders, spaceMotion };
@@ -84,20 +83,17 @@ function bedOrbitDepth(channels, linked) {
       (parameterState[spaceMotion.key] ?? spaceMotion.value) / 100)) : 0;
 }
 
-// Group played notes by chord onset. A roll can span several scheduler ticks.
-function addBedHarmony(chords,time,origin,midi,key) {
-  let chord=chords.at(-1);
-  if (!chord || chord.origin!==origin || chord.key!==key) {
-    chord={time,origin,notes:[],key};
-    chords.push(chord);
-  }
-  const pitch=midi%12;
-  if (!chord.notes.includes(pitch)) chord.notes.push(pitch);
+// Settings audition returns to the last selected bed; navigation during playback
+// never changes the original audition source.
+function bedSourceFor(location) {
+  if (!location?.startsWith("nP-")) return;
+  const working = location === "nP-b6-p1" ? lastWorkingDisplayByPhace.nP : location;
+  return BED_SOURCES[working?.endsWith("-p2") ? 1 : 0];
 }
 
 function createBedAudition(context, clock, createNode) {
   const master = context.createGain();
-  master.connect(context.destination);
+  master.connect(clock.output ?? context.destination);
   const channels = BED_SOURCES.map((source) => {
     const level = context.createGain();
     const panner = context.createStereoPanner();
@@ -113,7 +109,7 @@ function createBedAudition(context, clock, createNode) {
     const hits = clock.kicks;
     const now = context.currentTime;
     for (const channel of channels) {
-      const amount = parameterState[channel.name + ".ducking"] ?? 0;
+      const amount = parameterState["bed.ducking"] ?? 0;
       if (!amount && channel.duckAmount) {
         channel.duck.gain.cancelAndHoldAtTime(now);
         channel.duck.gain.setTargetAtTime(1, now, .012);
@@ -185,8 +181,6 @@ function createBedAudition(context, clock, createNode) {
     fade.gain.setValueAtTime(0, startAt);
     fade.gain.linearRampToValueAtTime(1, startAt + BED_CROSSFADE_SECONDS);
     channel.voice = { node, fade, startAt };
-    if (channel.name==="drone" && channel.chord?.length)
-      node.port.postMessage({type:"harmony",notes:channel.chord});
     channel.applied = values;
   }
 
@@ -216,7 +210,7 @@ function createBedAudition(context, clock, createNode) {
 
     for (const channel of channels) {
       const mixerKey = `mixer.${channel.name}`;
-      const gain = mix.channelGain(mixerKey,clock.bedSolo);
+      const gain = mix.channelGain(mixerKey);
       if (gain !== channel.gain) {
         if (channel.gain === undefined) channel.level.gain.setValueAtTime(gain, now);
         else channel.level.gain.setTargetAtTime(gain, now, 0.01);
@@ -234,18 +228,6 @@ function createBedAudition(context, clock, createNode) {
       if (channel.retiring && now >= channel.retiring.end) {
         dispose(channel.retiring);
         channel.retiring = undefined;
-      }
-      if (channel.name==="drone" && clock.chords) {
-        const queue=clock.chords;
-        while (queue.length>1 && queue[1].time+.09<=now) queue.shift();
-        const chord=queue[0];
-        const follow=parameterState["drone.harmonyFollow"] && parameterState.arpPlayback &&
-          mix.channelGain("mixer.arpSynth") && chord && chord.time+.09<=now && ideaLevel(chord.key)>0;
-        const notes=follow ? chord.notes : [];
-        if (!sameValues(notes,channel.chord??[]) || notes.length!==(channel.chord?.length??0)) {
-          channel.chord=notes.slice();
-          channel.voice?.node.port.postMessage({type:"harmony",notes:channel.chord});
-        }
       }
       if (channel.gain === 0) {
         // The channel level already handles mute. Never cut a fade short.

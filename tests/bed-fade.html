@@ -11,9 +11,9 @@ const DISPLAY_RECIPES = {};
 let tick;
 function fadeStopBus(){}
 window.setInterval = fn => { tick=fn; return 1 };
-for (const {phace,name} of BED_SOURCES) {
-  for(let b=1;b<=4;b++) DISPLAY_RECIPES[phace+'-b'+b+'-p1']={sliders:[
-    {key:name+'.control',slot:b===1?4:1,value:50}
+for (const {page,name} of BED_SOURCES) {
+  for(let b=1;b<=4;b++) DISPLAY_RECIPES['nP-b'+b+'-p'+page]={sliders:[
+    {key:name+'.control',slot:b===4?4:1,value:50}
   ]};
 }
 async function check(name,rate,at,mode) {

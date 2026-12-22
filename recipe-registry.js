@@ -35,7 +35,10 @@ const IP_INTERNAL_BOTTOM = Object.freeze([
   { icon: "phace", target: "iP-b6-p1", press: { onHold: (page) => resetProject(page) }, color: "color-ip-white" }
 ]);
 let ipSequencePage = 1;
+let ipMixerPage = 1;
 const IP_SEQUENCE_PAGE_COUNT = 4;
+const IP_SEQUENCE_LANE_COUNT = 7;
+const IP_SEQUENCE_BASS_LANE = 6;
 
 function ipWorkingButtons(bank, onHold) {
   const page = ipSequencePage;
@@ -44,6 +47,10 @@ function ipWorkingButtons(bank, onHold) {
     const active = index + 1 === bank;
     const config = { ...button, active, ...(active && onHold && { press: { onHold } }) };
     if (index === 0) return { ...config, pageNumber: page, target: `iP-b1-p${active ? next : page}` };
+    if (index === 1) return {
+      ...config, pageNumber: ipMixerPage, label: ipMixerPage === 1 ? "Mixer" : "Mastering",
+      target: `iP-b2-p${active ? 3-ipMixerPage : ipMixerPage}`
+    };
     if (index === 2) return {
       ...config, pageNumber: page, label: "Fades",
       target: `iP-b3-p${active ? next : page}f`
@@ -52,30 +59,33 @@ function ipWorkingButtons(bank, onHold) {
   });
 }
 
-const DRONE_INTERNAL_BOTTOM = Object.freeze([
-  { icon: "noise-controls", label: "voice", target: "dnP-b1-p1", color: "color-dnp-mint" },
-  { icon: "noise-controls", label: "tone", target: "dnP-b2-p1", color: "color-dnp-mint" },
-  { icon: "noise-controls", label: "movement", target: "dnP-b3-p1", color: "color-dnp-mint" },
-  { icon: "noise-controls", label: "space", target: "dnP-b4-p1", color: "color-dnp-mint" },
-  { icon: "random", label: "Randomize", press: generatePress(() => DRONE_INTERNAL_BOTTOM.slice(0, 4).map((button) => button.target)), color: "color-dnp-mint" },
-  { icon: "phace", label: "dronePhace settings", target: "dnP-b6-p1", press: { onHold: (page) => resetPhace(page) }, color: "color-dnp-mint" }
-]);
-const NOISE_INTERNAL_BOTTOM = Object.freeze([
-  { icon: "noise-controls", label: "noise", target: "nP-b1-p1", color: "color-np-purple" },
-  { icon: "noise-controls", label: "artifact", target: "nP-b2-p1", color: "color-np-purple" },
-  { icon: "noise-controls", label: "movement", target: "nP-b3-p1", color: "color-np-purple" },
-  { icon: "noise-controls", label: "space", target: "nP-b4-p1", color: "color-np-purple" },
-  { icon: "random", label: "Randomize", press: generatePress(() => NOISE_INTERNAL_BOTTOM.slice(0, 4).map((button) => button.target)), color: "color-np-purple" },
-  { icon: "phace", label: "noisePhace settings", target: "nP-b6-p1", press: { onHold: (page) => resetPhace(page) }, color: "color-np-purple" }
-]);
+// Noise and Drone share navigation; the active bank cycles P1 (Noise) / P2 (Drone).
+function bedWorkingButtons(location) {
+  const [, bankText, pageText] = /^nP-b([1-4])-p([12])$/.exec(location);
+  const bank = Number(bankText), page = Number(pageText);
+  const color = page === 1 ? "color-np-purple" : "color-dnp-mint";
+  const names = page === 1 ? ["noise", "artifact", "movement", "space"] : ["voice", "tone", "movement", "space"];
+  return [
+    ...names.map((label, i) => ({
+      icon: "noise-controls", label, color, pageNumber: page,
+      active: i + 1 === bank,
+      target: `nP-b${i+1}-p${i+1 === bank ? 3-page : page}`,
+      ...(i+1 === bank && {press:{onHold: (activePage) => resetPageSliders(activePage)}})
+    })),
+    { icon: "random", label: "Randomize", color,
+      press: generatePress(() => [1,2,3,4].map(b => `nP-b${b}-p${page}`)) },
+    { icon: "phace", label: "noisePhace settings", target: "nP-b6-p1",
+      press: { onHold: (activePage) => resetPhace(activePage) }, color: "color-np-purple" }
+  ];
+}
 const PHACE_SELECTOR_BOTTOM = Object.freeze([
   { text: "iP", workingPhace: "iP", color: "color-ip-white" }, { text: "sP", workingPhace: "sP", color: SYNTH_ACCENT_COLOR },
   { text: "aP", workingPhace: "aP", color: "color-ap-orange" }, { text: "dP", workingPhace: "dP", color: "color-dp-kick-red" },
-  { text: "nP", workingPhace: "nP", color: "color-np-purple" }, { text: "dnP", workingPhace: "dnP", color: "color-dnp-mint" }
-].map((button) => ({
+  { text: "nP", workingPhace: "nP", color: "color-np-purple" }, { text: "bP", workingPhace: "bP", color: "color-bp-slate" }
+].map((button) => button.workingPhace ? ({
   ...button,
   press: { onHold: () => resetPhaceSettings(button.workingPhace) }
-})));
+}) : button));
 
 const ALL_ROW_LABEL_ENTRIES = Object.freeze(Array.from({ length: 16 }, (_, index) => Object.freeze({ slot: index + 1, text: String(index + 1) })));
 

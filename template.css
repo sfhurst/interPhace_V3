@@ -34,6 +34,7 @@
   --color-dp-hat-yellow: #f1d74c;
   --color-np-purple: #a56cff;
   --color-dnp-mint: #66e0b3;
+  --color-bp-slate: #8eabc1;
   --ui-control-color: var(--color-ip-white);
   --ui-font: Arial, Helvetica, sans-serif;
   --ui-weight-control: 650;
@@ -459,6 +460,7 @@ button { color: inherit; }
 .color-dp-hat-yellow { --ui-control-color: var(--color-dp-hat-yellow); }
 .color-np-purple { --ui-control-color: var(--color-np-purple); }
 .color-dnp-mint { --ui-control-color: var(--color-dnp-mint); }
+.color-bp-slate { --ui-control-color: var(--color-bp-slate); }
 
 button:focus-visible, input:focus-visible { outline: 2px solid var(--ui-control-color); outline-offset: 2px; }
 
@@ -546,7 +548,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--ui-control-
 .grid button.is-grid-cell-dim { border-color: color-mix(in srgb, var(--ui-control-color) var(--step-brightness, 45%), var(--ui-line)); }
 
 /* Keep the arrangement lane colors visible before a bar is assigned. */
-:is([data-display-location^="iP-b1-p"], [data-display-location^="iP-b3-p"]) #ui-grid button:not(:nth-child(8n + 7), :nth-child(8n)) {
+:is([data-display-location^="iP-b1-p"], [data-display-location^="iP-b3-p"]) #ui-grid button:not(:nth-child(8n)) {
   border-color: var(--ui-control-color);
 }
 
@@ -661,7 +663,7 @@ button[data-press-fill="three"] {
 /* B2 shares the lower chassis window with EQ and the envelope. */
 .idea-preview .drawn-envelope-anchor { display:none }
 .idea-preview canvas { pointer-events:none }
-#ui-shell[data-display-location^="aP-b2-"] #ui-grid button { font-size:clamp(9px,1.6vh,14px) }
+:is(#ui-shell[data-display-location^="aP-b2-"], #ui-shell[data-display-location^="bP-b2-"]) #ui-grid button { font-size:clamp(9px,1.6vh,14px) }
 
 /* Keep mixed arrangement labels on one line. */
 #ui-shell[data-display-location^="aP-b1-"] #ui-grid button {
@@ -699,3 +701,4 @@ button[data-press-fill="three"] {
     color: color-mix(in srgb, var(--ui-control-color) 68%, var(--ui-page));
   }
 }
+

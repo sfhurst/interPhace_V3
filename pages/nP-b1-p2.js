@@ -1,7 +1,7 @@
-DISPLAY_RECIPES["dnP-b1-p1"] = {
-  location: "dnP-b1-p1", color: "color-dnp-mint", title: "interPhace", pageTitle: "voice",
+DISPLAY_RECIPES["nP-b1-p2"] = {
+  location: "nP-b1-p2", color: "color-dnp-mint", title: "interPhace", pageTitle: "voice",
   matchPresets: true, presetFeedback: "selected",
-  bottomMode: "page-navigation", bottom: workingPageButtons(DRONE_INTERNAL_BOTTOM, "dnP-b1-p1"),
+  bottomMode: "page-navigation", bottom: bedWorkingButtons("nP-b1-p2"),
   sliders: [
     { slot: 1, key: "drone.voice.source", label: "SOURCE", value: 0, min: 0, max: 100, step: 1, color: "color-dnp-mint" },
     { slot: 2, key: "drone.voice.harmony", label: "NOTES / HARMONY", value: 18, min: 0, max: 100, step: 1,

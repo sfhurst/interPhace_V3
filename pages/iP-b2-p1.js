@@ -1,5 +1,7 @@
 DISPLAY_RECIPES["iP-b2-p1"] = (() => {
   const mutedChannels = new Set();
+  // One playback calibration for the mixer and every Phace audition.
+  const trimDb = Object.freeze({"mixer.arpSynth":3,"mixer.noise":27,"mixer.drone":21});
 
   function resetMixerPage(page) {
     for (const key of pageParameterKeys(page)) delete parameterState[key];
@@ -37,16 +39,11 @@ DISPLAY_RECIPES["iP-b2-p1"] = (() => {
 
   return {
     location: "iP-b2-p1", color: "color-ip-white", title: "interPhace", pageTitle: "mixer", bottomMode: "page-navigation", get bottom() { return ipWorkingButtons(2, resetMixerPage); },
+    onEnter() { ipMixerPage = 1; },
     isChannelMuted,
-    parameterChecks: {
-      "mixer.legacyBeds": v => v === true,
-      "mixer.noise.originalGain": v => v === true,
-      "mixer.drone.originalGain": v => v === true
-    },
-    channelGain(key, bedSolo=false) {
+    channelGain(key) {
       if (isChannelMuted(key)) return 0;
-      const original = parameterState[key+".originalGain"] || (bedSolo && !parameterState["mixer.legacyBeds"]);
-      const trim = original ? 0 : BED_TRIM_DB[key] ?? 0;
+      const trim = trimDb[key] ?? 0;
       return Math.pow(10, ((parameterState[key] ?? 0) - trim) / 20);
     },
     onReset() { mutedChannels.clear(); },
@@ -61,7 +58,8 @@ DISPLAY_RECIPES["iP-b2-p1"] = (() => {
       { slot: 3, key: "mixer.snare", label: "SNARE", value: 0, min: -60, max: 6, step: .5, color: "color-dp-snare-green", format: "db" },
       { slot: 4, key: "mixer.hat", label: "HAT", value: 0, min: -60, max: 6, step: .5, color: "color-dp-hat-yellow", format: "db" },
       { slot: 5, key: "mixer.noise", label: "NOISE", value: 0, min: -60, max: 6, step: .5, color: "color-np-purple", format: "db" },
-      { slot: 6, key: "mixer.drone", label: "DRONE", value: 0, min: -60, max: 6, step: .5, color: "color-dnp-mint", format: "db" }
+      { slot: 6, key: "mixer.drone", label: "DRONE", value: 0, min: -60, max: 6, step: .5, color: "color-dnp-mint", format: "db" },
+      { slot: 7, key: "mixer.bass", label: "BASS", value: 0, min: -60, max: 6, step: .5, color: "color-bp-slate", format: "db" }
     ].map(mixerSlider),
     toggles: [
       { slot: 1, key: "arpPlayback", label: "ARP / SYNTH PLAYBACK", value: false, color: "color-ap-orange", colorOff: SYNTH_ACCENT_COLOR, alwaysLit: true, refreshDisplay: true },

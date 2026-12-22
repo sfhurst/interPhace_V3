@@ -1,41 +1,8 @@
 // Freeze both patches before the first asynchronous export task.
-function planBedHarmony(melody) {
-  if (!parameterState["drone.harmonyFollow"] || !parameterState.arpPlayback ||
-      !DISPLAY_RECIPES["iP-b2-p1"].channelGain("mixer.arpSynth")) return;
-  const source=playback.bedExportSource();
-  if (source.soloPart==="melody") return;
-  const chords=[];
-  let period;
-  if (source.pattern) {
-    const clock=stepTiming(timing("tempo"),timing("swing"));
-    const key=ideaLevelKey(source.phrase,"harmony");
-    if (!ideaLevel(key)) return;
-    period=clock.stepTime(ideaSize());
-    for(let i=0;i<ideaSize();i++){
-      for(const note of ideaEvents(source.phrase,i,pitchedRoot(),projectScaleSteps(timing("scale")))){
-        if(note.part!=="harmony" || !note.volumeMultiplier)continue;
-        const start=clock.stepTime(i)+(clock.stepTime(i+1)-clock.stepTime(i))*note.offset;
-        addBedHarmony(chords,start,note.originStep,note.midiNote,key);
-      }
-    }
-  } else {
-    const kit=melody??planMelodyKit();
-    const take=kit.phrases.find(p=>p.phrase===source.phrase);
-    if (!take) return;
-    period=take.bars*kit.barTime;
-    for(const note of take.events){
-      if(note.part!=="harmony" || !note.partGain || !note.volumeMultiplier)continue;
-      const pass=Math.floor(note.bar/kit.bars);
-      addBedHarmony(chords,note.start,pass*kit.bars*16+note.originStep,note.midiNote,note.levelKey);
-    }
-  }
-  if(chords.length)return {chords,period};
-}
-
-function planBedLoops(selection, drums, melody) {
+function planBedLoops(selection, drums) {
   let kicks;
-  function duckPlan(name) {
-    const amount = parameterState[name+".ducking"] ?? 0;
+  function duckPlan() {
+    const amount = parameterState["bed.ducking"] ?? 0;
     if (!amount || !DISPLAY_RECIPES["iP-b2-p1"].channelGain(drumMixerKey(1))) return;
     if (!kicks) {
       const kit = drums?.tracks.some(t=>t.index===0) ? drums : planDrumKit(["kick"]);
@@ -49,11 +16,10 @@ function planBedLoops(selection, drums, melody) {
   const linked = parameterState.droneNoiseOpposedOrbit ?? true;
   const depth = bedOrbitDepth(channels, linked);
   return channels.filter(ch => selection.includes(ch.name)).map(channel => {
-    const length = DISPLAY_RECIPES[channel.phace + "-b6-p1"].sliders[0];
+    const length = DISPLAY_RECIPES["nP-b6-p1"].sliders[0];
     const seconds = BED_EXPORT_SECONDS[parameterState[length.key]] ?? BED_EXPORT_SECONDS[length.value];
     const values = channel.sliders.map(s => parameterState[s.key] ?? s.value);
-    return {name:channel.name, direction:channel.direction, seconds, depth, duck:duckPlan(channel.name),
-      harmony:channel.name==="drone"?planBedHarmony(melody):undefined,
+    return {name:channel.name, direction:channel.direction, seconds, depth, duck:duckPlan(),
       state:bedVoiceState(channel, values, linked)};
   });
 }
@@ -169,15 +135,7 @@ async function renderBedLoop(plan, report, yieldToUI = false) {
   const output = [new Float32Array(frames+overlap), new Float32Array(frames+overlap)];
   const block = [new Float32Array(1024), new Float32Array(1024)];
   let last = -1, nextYield = 0, gains = orbitGains(plan, 0);
-  let chordIndex=0, cycle=0;
   while (frame < total) {
-    if(plan.harmony){
-      const {chords,period}=plan.harmony;
-      while(cycle*period+chords[chordIndex].time+.09 <= (frame-warmup)/rate){
-        voice.port.onmessage({data:{type:"harmony",notes:chords[chordIndex].notes}});
-        if(++chordIndex===chords.length){cycle++;chordIndex=0}
-      }
-    }
     const size = Math.min(block[0].length, total-frame);
     const pair = size === block[0].length ? block : block.map(c => c.subarray(0,size));
     voice.process([], [pair]);

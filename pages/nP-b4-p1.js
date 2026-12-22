@@ -1,7 +1,7 @@
 DISPLAY_RECIPES["nP-b4-p1"] = {
   location: "nP-b4-p1", color: "color-np-purple", title: "interPhace", pageTitle: "space",
   matchPresets: true, presetFeedback: "selected",
-  bottomMode: "page-navigation", bottom: workingPageButtons(NOISE_INTERNAL_BOTTOM, "nP-b4-p1"),
+  bottomMode: "page-navigation", bottom: bedWorkingButtons("nP-b4-p1"),
   sliders: [
     { slot: 1, key: "noise.space.width", label: "WIDTH", value: 50, min: 0, max: 100, step: 1, color: "color-np-purple" },
     { slot: 2, key: "noise.space.delay", label: "DELAY", value: 0, min: 0, max: 100, step: 1, color: "color-np-purple" },

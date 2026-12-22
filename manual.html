@@ -37,8 +37,8 @@
           <a class="color-dp-kick-red" href="#dp">dP · Drums</a>
         </div>
         <div><strong>Atmosphere</strong>
-          <a class="color-np-purple" href="#np">nP · Noise</a>
-          <a class="color-dnp-mint" href="#dnp">dnP · Drone</a>
+          <a class="color-np-purple" href="#np">nP · Noise (P1)</a>
+          <a class="color-dnp-mint" href="#dnp">nP · Drone (P2)</a>
           <a class="color-dnp-mint" href="#beds">Noise &amp; drone together</a>
         </div>
       </nav>
@@ -100,10 +100,12 @@
       <section id="play" class="color-ip-white">
         <h2>Playback &amp; mixer</h2>
         <dl>
-          <dt>Noise and drone levels</dt>
-          <dd>In the mix, Noise starts 24 dB lower and Drone 18 dB lower. Start on nP or dnP to audition at the original level. All six faders share the same range. Older projects retain their saved sound. Reset the mixer to adopt the new defaults.</dd>
+          <dt>Playback levels</dt>
+          <dd>All playback uses the same mixer calibration: Arp/Synth 3 dB lower, Noise 27 dB lower and Drone 21 dB lower; drum levels are unchanged. Starting on a sound page isolates its source without changing its gain. All seven faders share the same range and default to 0 dB. Standalone WAV levels are unchanged. The Bass fader controls live bass in the mixer or bassPhace audition. Bass can be assigned by source bar in the seventh arrangement lane; bass WAV export is not yet implemented.</dd>
           <dt>Start a mix</dt>
-          <dd>Open iP B2 before pressing Play. Tap the dB value to mute or unmute a channel. Moving its fader unmutes it. Double-click the value to restore its level. Hold active B2 to reset mixer settings and clear both saved and temporary mutes. Playback continues.</dd>
+          <dd>Open iP B2 page 1 before pressing Play. Tap the dB value to mute or unmute a channel. Moving its fader unmutes it. Double-click the value to restore its level. On B2 page 1, hold active B2 to reset mixer settings and clear both saved and temporary mutes. Playback continues.</dd>
+          <dt>Mastering</dt>
+          <dd>Tap active iP B2 to cycle to page 2. Tone is live: negative values emphasize the low end and soften highs; positive values brighten. Zero is neutral. Warmth blends low/mid-focused soft saturation with the original mix. At 0% it is neutral; higher settings add harmonic character and gently round loud peaks. Compression gently controls the full mix using one linked stereo gain. At zero it passes audio unchanged; stronger settings progressively reduce peaks and level differences. Widening expands existing stereo detail above the low end without creating stereo from centered sounds. Zero leaves the original stereo image unchanged. Soft Clip rounds only peaks above its progressively lower soft knee; zero leaves the signal unchanged. Output Gain adjusts the completed stereo mix from -12 to +6 dB without changing the input levels of the preceding processors. Zero is unity. Limiter controls the final sample-peak ceiling after Output Gain: approximately -1 dBFS near the first active setting, moving to -6 dBFS at maximum. Zero is bypass. Limiter is not a true-peak meter or limiter. Hold B2 on page 2 to reset only those values.</dd>
           <dt>Synth or Arp</dt>
           <dd>The first fader serves one source at a time. Synth repeats the project root at the sP loop length. Arp plays the most recent aP melody or workspace. Use Arp / Synth Playback to switch. While stopped, visiting sP selects Synth and visiting aP selects Arp. During playback the starting source stays selected until you switch it yourself.</dd>
           <dt>Audition while playing</dt>
@@ -120,7 +122,7 @@
         <h2>iP · Project</h2>
         <dl>
           <dt>B1 · Sequencer</dt>
-          <dd>Four pages hold 64 bars. The narrow view shows the first four lanes. Switch to the wide view to edit Drone and Noise. Here each row is a bar. The first lane stores either Arp choices such as M2B3 (melody 2, bar 3) or Synth trigger steps 1–16. Switch modes in B2. Each has separate entries and automation.</dd>
+          <dd>Four pages hold 64 bars. The narrow view shows the first four lanes. Switch to the wide view to edit Drone, Noise and Bass. Here each row is a bar. The first lane stores either Arp choices such as M2B3 (melody 2, bar 3) or Synth trigger steps 1–16. Switch modes in B2. Each has separate entries and automation. The Bass lane selects stored bass bars B1–B8, like the drum lanes.</dd>
           <dt>Other lanes</dt>
           <dd>Kick, Snare and Hat each list visible bars with hits for that instrument. Arp lists visible M1–M4 bars with note starts, including linked harmony and melody. Zero Chance or Volume removes a trigger from consideration. Empty cells suggest the next available bar. Saved assignments stay editable even if their source is cleared. Use the dash to clear a source. Tap Drone or Noise once for On and again to clear it. Adjacent bars keep the sound running. Clearing a cell removes its own B3 command. Older degree assignments still play their pitch or tone change until cleared and switched back on.</dd>
           <dt>B1 · Generate</dt>
@@ -320,8 +322,8 @@
       </section>
 
       <section id="np" class="color-np-purple">
-        <h2>nP · Noise</h2>
-        <p>The selected preset name dims when you change a setting it controls. Restore those settings to brighten it again. B1 and B2 presets leave Amount independent.</p>
+        <h2>nP · Noise (P1)</h2>
+        <p>Tap the active B1–B4 bank to switch between purple Noise (P1) and mint Drone (P2). Choosing a different bank retains the current engine. The selected preset name dims when you change a setting it controls. Restore those settings to brighten it again. B1 and B2 presets leave Amount independent.</p>
         <dl>
           <dt>B1 · Noise</dt>
           <dd>Choose a preset, then balance Body and Air. Noise uses the same 48 kHz engine for playback and export, even when the device runs at another rate. Each new performance can have different random details. B1 and B2 presets keep their own Amount settings, even when choosing INIT. Reset the page to restore Amount too. Color and Tone shape the continuous layer. Amount sets how much you hear. This is a separate mixer channel from sP’s noise texture.</dd>
@@ -330,13 +332,13 @@
           <dt>B3 · Movement</dt>
           <dd>Try a slow Motion Speed with a small amount of Color / Timbre Motion. Add Density Motion for less regular artifacts. Volume Motion shapes the continuous layer. Its slow breathing remains at zero. Stereo Motion moves the sound locally. Speed changes keep the current motion phase.</dd>
           <dt>B4–B6</dt>
-          <dd>B4 shapes <a href="#beds">space</a>. Delay adds two cross-channel echoes. Raising it makes the repeats stronger and warmer. At zero the original faint echoes remain. Reverb adds a diffuse stereo tail, even at zero Delay. Slider edits preserve both effects. Stop fades the sound and its effects together. Tap B5 to randomize this page or hold it for all four banks. Choose Export Length and Opposed Orbit on B6.</dd>
+          <dd>B4 shapes <a href="#beds">space</a>. Delay adds two cross-channel echoes. Raising it makes the repeats stronger and warmer. At zero the original faint echoes remain. Reverb adds a diffuse stereo tail, even at zero Delay. Slider edits preserve both effects. Stop fades the sound and its effects together. Tap B5 to randomize this page or hold it for all four banks. B6 shares Export Length, Ducking, Opposed Orbit and snapshots with Drone.</dd>
         </dl>
         <a href="#contents">Back to contents</a>
       </section>
 
       <section id="dnp" class="color-dnp-mint">
-        <h2>dnP · Drone</h2>
+        <h2>nP · Drone (P2)</h2>
         <p>The selected preset name dims when you change a setting it controls. Restore those settings to brighten it again.</p>
         <dl>
           <dt>B1 · Voice</dt>
@@ -346,7 +348,7 @@
           <dt>B3 · Movement</dt>
           <dd>INIT restores the same movement as a page reset. Set a slow Motion Speed. Add Pitch Drift for gentle tuning changes, then adjust Timbre, Volume and Stereo Motion. Listen through a full cycle before increasing the amounts.</dd>
           <dt>B4–B6</dt>
-          <dd>B4 shapes <a href="#beds">space</a>. Delay adjusts the level and timing of echoes that cross between channels. Reverb feeds those echoes back into the delay. With Delay at zero, Reverb is inaudible. Tap B5 to vary the displayed page or hold it for all four banks. B6 contains snapshots, Export Length and Opposed Orbit.</dd>
+          <dd>B4 shapes <a href="#beds">space</a>. Delay adjusts the level and timing of echoes that cross between channels. Reverb feeds those echoes back into the delay. With Delay at zero, Reverb is inaudible. Tap B5 to vary the displayed page or hold it for all four banks. B6 contains shared snapshots, Export Length, Ducking and Opposed Orbit.</dd>
         </dl>
         <a href="#contents">Back to contents</a>
       </section>
@@ -357,9 +359,9 @@
           <dt>B4 · Space</dt>
           <dd>Each bed has separate Width, Delay, Reverb, Space Motion and Distance controls. Start with a narrow drone and wider noise so the two are easy to distinguish.</dd>
           <dt>Opposed Orbit</dt>
-          <dd>This switch is shared by nP B6, dnP B6 and iP B2. With it on, auditioning either bed brings in both with opposite stereo motion. Raise B4 Space Motion on either bed. The higher setting controls both beds. B3 Stereo Motion adds independent movement.</dd>
+          <dd>This switch is shared by nP B6 and iP B2. With it on, auditioning either bed brings in both with opposite stereo motion. Raise B4 Space Motion on either bed. The higher setting controls both beds. B3 Stereo Motion adds independent movement.</dd>
           <dt>Hear one bed</dt>
-          <dd>Turn Opposed Orbit off from that bed’s settings during audition to silence the companion. Turning it off at the mixer leaves the current mute choices in place.</dd>
+          <dd>Turn Opposed Orbit off in nP B6 during audition to silence the companion. Turning it off at the mixer leaves the current mute choices in place.</dd>
         </dl>
         <a href="#contents">Back to contents</a>
       </section>

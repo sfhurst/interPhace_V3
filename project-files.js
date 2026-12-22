@@ -1,6 +1,8 @@
 const PROJECT_FILE_SCHEMA = "interPhace.project";
 const PATCH_FILE_SCHEMA = "interPhace.patch";
-const PROJECT_FILE_VERSION = 4;
+const PROJECT_FILE_VERSION = 5;
+// Historical file conversion only; independent of current playback calibration.
+const LEGACY_BED_TRIM_DB = Object.freeze({"mixer.noise":24,"mixer.drone":18});
 const PATCH_FILE_VERSION = 1;
 const WORKING_PROJECT_KEY = "interPhace.rebuild.workingProject";
 let projectSaveTimer;
@@ -10,7 +12,19 @@ const PROJECT_FILE_LIMIT = 8 * 1024 * 1024;
 
 function projectFileScope(type) {
   if (typeof type !== "string") return;
-  const phaces = { drums: "dP", drone: "dnP", noise: "nP", synth: "sP" };
+  // Audio patch files remain independent, even though both beds share nP UI.
+  if (type === "noise" || type === "drone") {
+    const page = type === "noise" ? 1 : 2;
+    const recipes = [1,2,3,4].map(b => DISPLAY_RECIPES[`nP-b${b}-p${page}`]);
+    recipes.push(DISPLAY_RECIPES["nP-b6-p1"]);
+    return { scope: {
+      recipes,
+      parameterKeys: new Set(recipes.flatMap(pageParameterKeys)),
+      ownsGridKey: () => false,
+      ownsNavigationKey: () => false
+    } };
+  }
+  const phaces = { drums: "dP", synth: "sP" };
   if (Object.hasOwn(phaces, type)) {
     const phace = phaces[type];
     return { phace, scope: stateScope(phace) };
@@ -75,7 +89,7 @@ async function exportProjectFiles(selected, audio = [], progress = () => {}) {
   const synth = audio.includes("synth") ? planSynthKit() : null;
   const melody = audio.includes("melody") ? planMelodyKit(synth) : null;
   const drums = planDrumKit(audio);
-  const beds = planBedLoops(audio, drums, melody);
+  const beds = planBedLoops(audio, drums);
   let count = await exportDrumKit(drums, files, progress);
   for (const bed of beds) {
     files.push(await exportBedLoop(bed, progress));
@@ -264,8 +278,69 @@ function validFilePageState(location, value) {
   return false;
 }
 
+// Update 61: one canonical settings object, with drone winning old conflicts.
+function mergedBedLocation(location) {
+  if (typeof location !== "string") return location;
+  if (location === "dnP-b6-p1") return "nP-b6-p1";
+  return location.replace(/^dnP-b([1-4])-p1$/, "nP-b$1-p2");
+}
+
+function migrateBedState(state, type) {
+  if (!fileRecord(state)) return;
+  const p = state.parameters;
+  if (fileRecord(p)) {
+    for (const setting of ["exportLength","ducking"]) {
+      const shared = "bed."+setting;
+      if (!Object.hasOwn(p,shared)) {
+        const old = p["drone."+setting] ?? p["noise."+setting];
+        if (old !== undefined) p[shared]=old;
+      }
+      delete p["drone."+setting];
+      delete p["noise."+setting];
+    }
+    delete p["drone.harmonyFollow"];
+    // No old gain-bypass flag can defeat the new mixer trim.
+    for (const key of Object.keys(LEGACY_BED_TRIM_DB)) {
+      if (p[key+".originalGain"] === true && Number.isFinite(p[key]))
+        p[key] = Math.min(6,p[key]+LEGACY_BED_TRIM_DB[key]);
+      delete p[key+".originalGain"];
+      if (Number.isFinite(p[key]) && p[key]>6 && p["mixer.legacyBeds"]) p[key]=6;
+    }
+    delete p["mixer.legacyBeds"];
+  }
+  const nav=state.navigation;
+  if (fileRecord(nav)) {
+    if (type==="noise" || type==="drone") delete nav.nP;
+    else if (nav.dnP !== undefined) nav.nP=mergedBedLocation(nav.dnP);
+    delete nav.dnP;
+    if (nav.nP !== undefined) nav.nP=mergedBedLocation(nav.nP);
+  }
+}
+
+function mergeLegacyBedBanks(banks) {
+  if (!fileRecord(banks) || (!Object.hasOwn(banks,"dnP") && !Object.hasOwn(banks,"nP"))) return;
+  // Preserve up to eight occupied drone slots, then fill from noise.
+  // Missing controls in a legacy single-bed snapshot restore to factory defaults.
+  const drone=Array.isArray(banks.dnP) ? banks.dnP : [];
+  const noise=Array.isArray(banks.nP) ? banks.nP : [];
+  const combined=[];
+  for(const slot of [...drone,...noise]) {
+    if(slot==null) continue;
+    try {
+      validateFileState(slot,stateScope("nP"),false);
+      combined.push(slot);
+    } catch {
+      // An obsolete single-bed snapshot must not block a valid project import.
+    }
+    if(combined.length===SNAPSHOT_GRID_SLOTS.length)break;
+  }
+  banks.nP=combined;
+  delete banks.dnP;
+}
+
 function validateFileState(state, scope, project, type, legacyProject = false) {
   fileCheck(fileRecord(state) && Array.isArray(state.grid) && fileRecord(state.navigation) && fileRecord(state.pageState), "state");
+  migrateBedState(state,type);
   // Retire old B6 settings before validating projects, patches and snapshot slots.
   if (fileRecord(state.parameters)) {
     delete state.parameters["arp.effectsRelease"];
@@ -309,9 +384,6 @@ function validateFileState(state, scope, project, type, legacyProject = false) {
     delete state.parameters["drum.loopLength"];
   }
   validateFileParameters(state.parameters, scope.recipes, (key) => project ? !synthParameterKeys.has(key) : scope.parameterKeys.has(key));
-  if (project && !state.parameters["mixer.legacyBeds"]) {
-    for (const key of Object.keys(BED_TRIM_DB)) fileCheck(!state.parameters[key+".originalGain"],"mixer gain");
-  }
   const gridKeys = new Set();
   for (const entry of state.grid) {
     fileCheck(Array.isArray(entry) && entry.length === 2 && typeof entry[0] === "string" &&
@@ -349,30 +421,29 @@ function validateSnapshotBanks(banks) {
   }
 }
 
-// Update 56 allowed compensated faders past +6. Keep a loud channel
-// on its original gain scale instead of moving the physical zero point.
+// Up through version 3, bed levels could use the old absolute scale.
 function compensateBedLevels(state, version=2) {
   const p=state.parameters;
-  if (!fileRecord(p) || (version===3 && !p["mixer.legacyBeds"])) return;
-  for (const [key,trim] of Object.entries(BED_TRIM_DB)) {
-    const value = Object.hasOwn(p,key) ? p[key] : 0;
-    fileCheck(Number.isFinite(value) && value>=-60 && value<=6+(version===3?trim:0),"legacy mixer gain");
-    const adjusted = version===3 ? value : value+trim;
-    if (adjusted>6) {
-      p[key]=adjusted-trim;
-      p[key+".originalGain"]=true;
-    } else p[key]=adjusted;
+  if (!fileRecord(p)) return;
+  if(version<=2) {
+    for (const [key,trim] of Object.entries(LEGACY_BED_TRIM_DB)) {
+      const value = p[key] ?? 0;
+      fileCheck(Number.isFinite(value) && value>=-60 && value<=6,"legacy mixer gain");
+      p[key]=Math.min(6,value+trim);
+    }
+  } else if(version===3) {
+    for(const key of Object.keys(LEGACY_BED_TRIM_DB)) {
+      if(Number.isFinite(p[key]) && p[key]>6) p[key]=6;
+    }
   }
-  p["mixer.legacyBeds"]=true;
 }
-
 function importProjectDocument(doc, projectOnly = false) {
   const project = doc?.schema === PROJECT_FILE_SCHEMA;
   if (!(project || (!projectOnly && doc?.schema === PATCH_FILE_SCHEMA))) {
     throw new Error("Choose an interPhace project or patch exported by this rebuild.");
   }
   const legacyProject = project && doc.version === 1;
-  if (!(project && [1,2,3].includes(doc.version)) && doc.version !== (project ? PROJECT_FILE_VERSION : PATCH_FILE_VERSION)) {
+  if (!(project && [1,2,3,4].includes(doc.version)) && doc.version !== (project ? PROJECT_FILE_VERSION : PATCH_FILE_VERSION)) {
     throw new Error("This interPhace file version is unsupported.");
   }
   const target = project ? { phace: "iP", scope: stateScope() } : projectFileScope(doc.type);
@@ -382,6 +453,8 @@ function importProjectDocument(doc, projectOnly = false) {
   if (migrate) {
     doc = structuredClone(doc);
     if (fileRecord(doc.state)) compensateBedLevels(doc.state,doc.version);
+    mergeLegacyBedBanks(doc.snapshots);
+    if (fileRecord(doc.ui)) doc.ui.location=mergedBedLocation(doc.ui.location);
     if (!legacyProject && Array.isArray(doc.snapshots?.iP)) {
       for (const slot of doc.snapshots.iP) if (fileRecord(slot)) compensateBedLevels(slot,doc.version);
     }
@@ -475,8 +548,12 @@ function restoreLegacyWorkingState() {
   for (const phace of Object.keys(PHACE_INITIAL_DISPLAYS)) {
     const slots = phace === "sP" ? (read(`${synthKey}.snapshots`) ?? legacySynth?.snapshots)
       : read(`interPhace.rebuild.snapshots.${phace}.v1`);
-    if (!Array.isArray(slots)) continue;
-    snapshotsByPhace.set(phace, slots.slice(0, SNAPSHOT_GRID_SLOTS.length).map((slot) => {
+    const oldDrone = phace==="nP" ? read("interPhace.rebuild.snapshots.dnP.v1") : null;
+    const merged = phace==="nP"
+      ? [...(Array.isArray(oldDrone)?oldDrone:[]),...(Array.isArray(slots)?slots:[])].filter(Boolean)
+      : slots;
+    if (!Array.isArray(merged)) continue;
+    snapshotsByPhace.set(phace, merged.slice(0, SNAPSHOT_GRID_SLOTS.length).map((slot) => {
       try {
         validateSnapshotBank(phace, [slot]);
         if (phace==="iP" && slot) compensateBedLevels(slot);

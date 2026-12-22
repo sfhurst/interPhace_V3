@@ -37,30 +37,6 @@ function droneFrequencies(state, rate = 48000) {
   return freq;
 }
 
-// Anchor each voice to its original register. Keep common tones and prefer
-// unused chord tones when distances are close. Never accumulate octave drift.
-function followDroneChord(base,current,notes,rate) {
-  if (!notes.length) return base;
-  const used=new Set(), next=current.slice();
-  const midi=hz=>Math.round(69+12*Math.log2(hz/440));
-  const keep=Array.from(current,hz=>notes.includes(midi(hz)%12));
-  keep.forEach((yes,j)=>{if(yes)used.add(midi(current[j]))});
-  for(let j=0;j<base.length;j++){
-    if(keep[j]) continue;
-    const center=midi(base[j]), prior=midi(current[j]);
-    let best=Infinity, choice=center;
-    for(let n=center-12;n<=center+12;n++){
-      if(!notes.includes(n%12) || 440*2**((n-69)/12)>Math.min(16000,rate*.4))continue;
-      const cost=Math.abs(n-center)+Math.abs(n-prior)*.65+(used.has(n)?9:0)
-        +(Array.from(used).some(m=>m%12===n%12)?3:0);
-      if(cost<best){best=cost;choice=n}
-    }
-    used.add(choice);
-    next[j]=440*2**((choice-69)/12);
-  }
-  return next;
-}
-
 // Build 178 streaming DSP, shared by both Web Audio playback paths.
 function registerBedProcessors(AudioWorkletProcessor, registerProcessor, sampleRate, readFrame) {
   // The noise filters, random stream and effect network run in WAV sample units.
@@ -401,9 +377,6 @@ function registerBedProcessors(AudioWorkletProcessor, registerProcessor, sampleR
       this.dL = new Float32Array(sampleRate * 4); this.dR = new Float32Array(sampleRate * 4);
       this.hist = new Float32Array(160); this.di = this.hi = 0; this.seed = 42;
       this.lpL = this.lpR = this.satL = this.satR = 0; this.active = true; this.orbitBlend = this.s.linked ? 0 : 1; this.orbitTarget = this.orbitBlend; this.refresh();
-      this.base=this.freq;
-      this.fadeFrames=Math.round(.72*sampleRate);
-      this.changing=null;
       this.motionOffset = this.spaceOffset = this.remaining = 0;
       this.tap = this.nextTap = this.requestedTap = this.delaySamples(this.p.delay);
       this.tapFrames = Math.round(sampleRate * .030);
@@ -411,7 +384,6 @@ function registerBedProcessors(AudioWorkletProcessor, registerProcessor, sampleR
       this.port.onmessage = ({data}) => {
         if (data?.type === "shutdown") this.active = false;
         else if (data?.type === "orbit") this.orbitTarget = data.linked ? 0 : 1;
-        else if (data?.type === "harmony") this.pendingChord=data.notes;
         else if (data?.type === "controls") {
           this.s.values = data.values;
           this.target = this.controls();
@@ -452,12 +424,6 @@ function registerBedProcessors(AudioWorkletProcessor, registerProcessor, sampleR
         return .5 + .5 * Math.cos(Math.PI * (ratio - .40) / .08);
       }));
     }
-    startChord() {
-      const freq=followDroneChord(this.base,this.freq,this.pendingChord,sampleRate);
-      this.pendingChord=null;
-      if(freq.every((f,j)=>f===this.freq[j]))return;
-      this.changing={freq,bands:this.bandLimits(freq),left:this.phL.slice(),right:this.phR.slice(),age:0};
-    }
     controls() {
       const n = this.freq.length;
       const h = this.v("app6_b2_p1_c1", 22), brightness = this.v("app6_b2_p1_c2", 42), resonance = this.v("app6_b2_p1_c3", 8), air = this.v("app6_b2_p1_c4", 28), saturation = this.v("app6_b2_p1_c5", 18);
@@ -471,7 +437,6 @@ function registerBedProcessors(AudioWorkletProcessor, registerProcessor, sampleR
       if (!this.active) return false;
       const left = outputs[0][0], right = outputs[0][1]; if (!left || !right) return true;
       const frame = readFrame();
-      if(this.pendingChord && !this.changing)this.startChord();
       const p = this.p, weights = [.32,.25,.20,.13,.08];
       for (let i = 0; i < left.length; i++) {
         this.orbitBlend += (this.orbitTarget - this.orbitBlend) / (sampleRate * 0.04);
@@ -486,22 +451,7 @@ function registerBedProcessors(AudioWorkletProcessor, registerProcessor, sampleR
           const band = this.bands[j];
           const pan = Math.max(-.96, Math.min(.96, p.stereoMotion * .8 * Math.sin(2 * Math.PI * (.01 + j * .0024) * speed * time + 2 * Math.PI * (.01 + j * .0024) * this.motionOffset + j)));
           let sl=droneWave(this.phL[j],band,p,timbre), sr=droneWave(this.phR[j],band,p,timbre);
-          const change=this.changing;
-          if (change && change.freq[j]!==f) {
-            const ratio=change.freq[j]/f, x=change.age/this.fadeFrames;
-            const blend=x*x*(3-2*x);
-            change.left[j]+=dl*ratio;change.right[j]+=dright*ratio;
-            sl+=blend*(droneWave(change.left[j],change.bands[j],p,timbre)-sl);
-            sr+=blend*(droneWave(change.right[j],change.bands[j],p,timbre)-sr);
-          }
           l += weights[j] * movement * sl * Math.sqrt((1 - pan) * .5) * Math.SQRT2; r += weights[j] * movement * sr * Math.sqrt((1 + pan) * .5) * Math.SQRT2;
-        }
-        if (this.changing && ++this.changing.age>=this.fadeFrames) {
-          const change=this.changing;
-          for(let j=0;j<p.n;j++)if(change.freq[j]!==this.freq[j]){
-            this.phL[j]=change.left[j];this.phR[j]=change.right[j];
-          }
-          this.freq=change.freq;this.bands=change.bands;this.changing=null;
         }
         this.lpL += p.alpha * (l - this.lpL); this.lpR += p.alpha * (r - this.lpR);
         const noise = this.rnd(), slot = this.hi++ % 160, average = this.hist[slot], high = noise - average; this.hist[slot] = noise; this.lpL += high * (.0005 + Math.pow(p.air, 1.15) * .026); this.lpR += high * (.0005 + Math.pow(p.air, 1.15) * .026);

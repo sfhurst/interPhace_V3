@@ -3,9 +3,9 @@ const assert = require("node:assert/strict");
 const read = name => require("node:fs").readFileSync(name + ".js","utf8");
 const pages = {};
 for (let bank=1; bank<=4; bank++) {
-  new Function("DISPLAY_RECIPES","workingPageButtons","DRONE_INTERNAL_BOTTOM",
-    read("pages/dnP-b"+bank+"-p1"))(pages,()=>{},[]);
-  const page = pages["dnP-b"+bank+"-p1"];
+  new Function("DISPLAY_RECIPES","bedWorkingButtons",
+    read("pages/nP-b"+bank+"-p2"))(pages,()=>{});
+  const page = pages["nP-b"+bank+"-p2"];
   assert.deepEqual(page.presets[0].values,page.sliders.filter(s=>!s.preset).map(s=>s.value));
 }
 const ui=read("display");
@@ -14,7 +14,7 @@ const [position,stored]=new Function(ui.slice(ui.indexOf("function sliderPositio
 const pitch=new Function(read("bed-processors")+"\nreturn droneFrequencies")();
 const state={values:{},project:{root:60,scaleSteps:[0,2,4,5,7,9,11]}};
 for (const [slot,count] of [[2,12],[3,5],[5,5]]) {
-  const config=pages["dnP-b1-p1"].sliders[slot-1];
+  const config=pages["nP-b1-p2"].sliders[slot-1];
   assert.equal(new Set(config.detents).size,count);
   const key="app6_b1_p1_c"+slot;
   for (let raw=0;raw<=100;raw++) {

@@ -14,12 +14,12 @@
   }
   for(let i=65;i<97;i++)gridState.set("aP-b2-p3:"+i,"1");
   parameterState.droneNoiseOpposedOrbit=false;
-  const drum="kick,snare,hat",full="arpSynth,"+drum+",noise,drone";
-  for(const [id,want] of [["dP-b1-p1",drum],["dP-b3-p2c",drum],["dP-b2-p1","kick"],["dP-b2-p2","snare"],["dP-b2-p3","hat"],["aP-b1-p2","arpSynth"],["aP-b2-p3","arpSynth"],["sP-b1-p1fm","arpSynth"],["nP-b1-p1","noise"],["dnP-b1-p1","drone"],[mix,full]]){
+  const drum="kick,snare,hat",full="arpSynth,"+drum+",noise,drone,bass";
+  for(const [id,want] of [["dP-b1-p1",drum],["dP-b3-p2c",drum],["dP-b2-p1","kick"],["dP-b2-p2","snare"],["dP-b2-p3","hat"],["aP-b1-p2","arpSynth"],["aP-b2-p3","arpSynth"],["sP-b1-p1fm","arpSynth"],["nP-b1-p1","noise"],["nP-b1-p2","drone"],["bP-b1-p1","bass"],["bP-b2-p1","bass"],["bP-b4-p1","bass"],[mix,full]]){
    go(id);if(id===mix)parameterState.arpPlayback=false;
    cacheDiagnostics.reset();play.click();
    const mode=parameterState.arpPlayback;
-   for(const view of ["dP-b2-p3","sP-b4-p1fm","aP-b1-p4","aP-b2-p1","dnP-b1-p1","nP-b1-p1",mix,"dP-b1-p2"]){
+   for(const view of ["dP-b2-p3","sP-b4-p1fm","aP-b1-p4","aP-b2-p1","nP-b1-p2","nP-b1-p1",mix,"dP-b1-p2"]){
    go(view);assert(playback.auditionLocation()===id && active()===want && parameterState.arpPlayback===mode,id+" changed on "+view+" "+active());
    }
    await sleep(670);

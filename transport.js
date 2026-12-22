@@ -44,6 +44,8 @@ function createPlayback(button) {
   let noteTimer;
   let beds;
   let arp;
+  let bass;
+  let bassPreviewKey;
   let arpSource;
   let fadeUntil = 0;
   let sessionMutes;
@@ -51,6 +53,7 @@ function createPlayback(button) {
   let displayedLocation;
   // Capture before asynchronous audio startup. Navigation only changes the view.
   let startLocation;
+  let startedBed;
   const mixer = DISPLAY_RECIPES["iP-b2-p1"];
   const mixerKeys = mixer.sliders.map(({ key }) => key);
   let transport;
@@ -74,6 +77,18 @@ function createPlayback(button) {
     if(sequencePage)return row?.length && +sequencePage[1]===Math.floor(row.index/16)+1
       ? rowLabels[row.index%16] : undefined;
 
+    if(bass&&!sessionMutes?.has("mixer.bass")&&/^bP-b[123]-/.test(location)){
+      const position=bass.readPosition(step);
+      if(!position.enabled)return;
+      const local=position.localStep;
+      const view=/^bP-b2-p([12])$/.exec(location);
+      if(!view)return gridCells[bassTimeSlot(local)-1];
+      const page=DISPLAY_RECIPES[location],window=bassWindow(Number(view[1]));
+      const offset=local-window.start*16;
+      if(page.mode()==="grid"&&offset>=0&&offset<window.bars*16)
+        return gridCells[64+(offset%8)*8+Math.floor(offset/8)];
+      return;
+    }
     const drum = /^dP-b[13]-p([1-3])[cvr]?$/.exec(location);
     const melody = /^aP-b[13]-p([1-4])[pcgv]?$/.exec(location);
     if (drum && drums) {
@@ -99,7 +114,7 @@ function createPlayback(button) {
     if (sourcePage?.startsWith("aP-b2-")) {
       // Mixer and direct B2 starts both follow the selected part.
       // Capture the view once because all three views share the same location.
-      const useView = location === sourcePage || location === mixer.location;
+      const useView = location === sourcePage || /^iP-b2-p[12]$/.test(location);
       const view = useView ? DISPLAY_RECIPES[sourcePage].mode() : "phrase";
       return { pattern: true, phrase: Number(sourcePage.at(-1)),
         soloPart: view === "phrase" ? undefined : view };
@@ -116,12 +131,13 @@ function createPlayback(button) {
   function initialMutes(location) {
     const only = keys => new Set(mixerKeys.filter(key => !keys.includes(key)));
     if (/^[sa]P-/.test(location)) return only(["mixer.arpSynth"]);
+    if (location.startsWith("bP-")) return only(["mixer.bass"]);
     if (location.startsWith("dP-")) {
       const solo = /^dP-b2-p([1-3])$/.exec(location);
       return only(solo ? [drumMixerKey(Number(solo[1]))]
         : DRUM_INSTRUMENTS.map(({name}) => "mixer." + name));
     }
-    const bed = BED_SOURCES.find(({phace}) => location.startsWith(phace + "-"));
+    const bed = bedSourceFor(location);
     if (bed) {
       const linked = parameterState.droneNoiseOpposedOrbit ?? true;
       return only((linked ? BED_SOURCES : [bed]).map(({name}) => "mixer." + name));
@@ -181,7 +197,12 @@ function createPlayback(button) {
       arp.schedule();
     }
 
-    if (noteTimer === undefined && (drums || arp || transport.sequence)) {
+    if(!bass&&!sessionMutes.has("mixer.bass")&&(!followArrangement||sequenceLaneAssigned(IP_SEQUENCE_BASS_LANE))){
+      // A mixer-unmuted bass always uses the full pattern; a bP start keeps its chosen view.
+      bass=createBassAudition(context,transport,startLocation.startsWith("bP-")?startLocation:mixer.location);
+      bass.schedule();
+    }
+    if (noteTimer === undefined && (drums || arp || bass || transport.sequence)) {
       noteTimer = setInterval(scheduleNotes, NOTE_SCHEDULER_INTERVAL_MS);
     }
 
@@ -195,15 +216,17 @@ function createPlayback(button) {
   }
 
   function scheduleNotes() {
+    transport?.master?.sync();
     transport?.sequence?.schedule();
     drums?.schedule();
     beds?.scheduleDucking();
     arp?.schedule();
+    bass?.schedule();
   }
 
   function opposedOrbitChanged(linked, location) {
     if (!sessionMutes) return;
-    const bed = BED_SOURCES.find(({ phace }) => startLocation.startsWith(`${phace}-`));
+    const bed = startedBed;
     const keys = BED_SOURCES.map(({ name }) => `mixer.${name}`);
     if (bed && linked && keys.some((key) => !sessionMutes.has(key))) {
       for (const key of keys) sessionMutes.delete(key);
@@ -226,6 +249,15 @@ function createPlayback(button) {
       document.querySelector(".bottom-row button:nth-child(3) .bottom-page-number").textContent=pass?label+":"+pass:label;
     }
     if(page?.ideaSlot&&page.mode()==="phrase"&&(!position||target!==highlighted))drawIdea(page,target?position.step%ideaSize():undefined);
+    if(page?.phrasePreview&&page.mode()==="phrase"){
+      const window=bassWindow(Number(location.at(-1)));
+      const local=position&&bass&&!sessionMutes?.has("mixer.bass")?bass.readPosition(position.step):null;
+      const offset=local?.enabled?local.localStep-window.start*16:-1;
+      const cursor=offset>=0&&offset<window.bars*16?offset:undefined;
+      const key=location+":"+cursor;
+      if(key!==bassPreviewKey)drawPagePreview(page,cursor);
+      bassPreviewKey=key;
+    }else bassPreviewKey=undefined;
     if (target === highlighted) return;
     highlighted?.classList.remove("is-playhead");
     highlighted = target;
@@ -235,10 +267,13 @@ function createPlayback(button) {
   function stop() {
     if (!startRequest && !transport) return;
     startRequest = undefined;
+    const retiringMaster=transport?.master;
     transport = undefined;
     clearInterval(noteTimer);
     noteTimer = undefined;
-    const hadAudio = Boolean(drums || beds || arp);
+    const hadAudio = Boolean(drums || beds || arp || bass);
+    bass?.stop();
+    bass=undefined;
     arp?.stop();
     arp = undefined;
     arpSource = undefined;
@@ -246,6 +281,7 @@ function createPlayback(button) {
     beds = undefined;
     drums?.stop();
     drums = undefined;
+    retiringMaster?.close();
     sessionMutes = undefined;
     startLocation = undefined;
     refreshArpCache();
@@ -282,6 +318,7 @@ function createPlayback(button) {
   function tick() {
     checkTiming();
     if (!transport) return;
+    transport.master?.sync();
     updateAudition();
     render();
     frame = requestAnimationFrame(tick);
@@ -297,6 +334,7 @@ function createPlayback(button) {
     followArrangement = /^iP-b[13]-p[1-4]/.test(location);
     if (followArrangement && !sequenceLength()) return;
     startLocation = location;
+    startedBed = bedSourceFor(location);
     selectPitchedMode(location);
     sessionMutes = initialMutes(location);
     arpSource = arpSourceFor(location);
@@ -304,38 +342,39 @@ function createPlayback(button) {
     startRequest = request;
     showControl(true);
     onDisplayChange(location);
+    let owner;
     try {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       context ??= new AudioContextClass();
-      await Promise.all([context.resume(), prepareDrumGlue(context), prepareBitCrush(context), prepareDetune(context), prepareChorus(context), prepareWidth(context), prepareReverb(context), prepareDelay(context), prepareConvolution(context), measureSaturationLatency(context.sampleRate)]);
+      await Promise.all([context.resume(), prepareDrumGlue(context), prepareMasterCompression(context), prepareBitCrush(context), prepareDetune(context), prepareChorus(context), prepareWidth(context), prepareReverb(context), prepareDelay(context), prepareConvolution(context), measureSaturationLatency(context.sampleRate)]);
       if (startRequest !== request) {
         suspendWhenIdle();
         return;
       }
       transport = createTransport(context, request.tempo, request.swing);
       // Keep the first scheduled hits while the asynchronous bed backend loads.
-      const owner = transport;
+      owner = transport;
+      owner.master = createMasterBus(context);
+      owner.output = owner.master.input;
       owner.kicks = [];
-      owner.chords = [];
-      owner.bedHarmony = (time,origin,midi,key) => {
-        // Retain a current chord even when Follow is enabled during a rest.
-        while (owner.chords.length>1 && owner.chords[1].time+.09<=context.currentTime) owner.chords.shift();
-        addBedHarmony(owner.chords,time,origin,midi,key);
-      };
+      owner.bassKicks = [];
       owner.bedKick = (time, strength) => {
-        if (!BED_SOURCES.some(s => parameterState[s.name + ".ducking"] > 0)) return;
-        owner.kicks = owner.kicks.filter(hit => hit.time >= context.currentTime);
-        owner.kicks.push({time, strength});
+        if (parameterState["bed.ducking"] > 0){
+          owner.kicks = owner.kicks.filter(hit => hit.time >= context.currentTime);
+          owner.kicks.push({time, strength});
+        }
+        if (parameterState["bass.ducking"] > 0){
+          owner.bassKicks = owner.bassKicks.filter(hit => hit.time >= context.currentTime);
+          owner.bassKicks.push({time, strength});
+        }
       };
-      // Navigation never changes the source of an ongoing audition.
-      transport.bedSolo = /^(nP|dnP)-/.test(location);
       transport.root = request.root;
       transport.scale = request.scale;
       if(followArrangement)transport.sequence=createSequence(context,transport);
       startRequest = undefined;
       tick();
     } catch (error) {
-      if (startRequest === request) {
+      if (startRequest === request || (owner && transport===owner)) {
         stop();
         window.alert(`Playback could not start. ${error.message}`);
       }
@@ -345,7 +384,7 @@ function createPlayback(button) {
   button.addEventListener("click", toggle);
   return {
     stop, onDisplayChange, checkTiming, opposedOrbitChanged, refreshArpCache, scheduleArpCache, flushArpCache,
-    bedExportSource: () => arpSource ?? arpSourceFor(mixer.location),
+    syncMaster: () => transport?.master?.sync(),
     auditionLocation: () => startLocation ?? activeProjectLocation(),
     sessionMute: (key) => sessionMutes?.has(key),
     clearSessionMutes() {

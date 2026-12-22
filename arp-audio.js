@@ -455,7 +455,8 @@ function createIdeaMix(ctx,outputs) {
 function createPitchedAudition(context, clock, readSource) {
   let bus, sources, player, engine, mode, lastTone, rack, mix;
   const lane=clock.sequence?.gate(0);
-  if(lane)lane.connect(context.destination);
+  const output=clock.output ?? context.destination;
+  if(lane)lane.connect(output);
   const performanceStates=new Map();
   function release() {
     if (!bus) return;
@@ -493,7 +494,7 @@ function createPitchedAudition(context, clock, readSource) {
       mode = selected;
       level = undefined;
       bus = context.createGain();
-      bus.connect(lane??context.destination);
+      bus.connect(lane??output);
       sources = new Map();
       rack = engine ? createSynthRack(context, bus) : null;
       mix = createIdeaMix(context,rack?.inputs??{instrument:bus});
@@ -570,9 +571,6 @@ function createPitchedAudition(context, clock, readSource) {
         }
         lastTone = scheduleArpToneVoice(context, inputs.instrument, { ...event, gateSeconds },
           time, sources);
-      }
-      if (event.part==="harmony" && ideaLevel(key)>0 && event.volumeMultiplier>0 && (!row || row.lanes[0].points.some(x=>x>0))) {
-        clock.bedHarmony?.(time,step-localStep+(event.originStep??localStep),event.midiNote,key);
       }
     }
   });
