@@ -1,4 +1,6 @@
-# interPhace · Update 59
+# interPhace · Update 60
+
+On small portrait touch displays (480 CSS pixels or narrower), main slider readouts are larger and softer, positioned just above the rail. Labels and values stay on one line, with viewport-adaptive sizing and ellipsis only when required. Single and dual sliders keep their 44 px slots and existing interaction. Desktop, tablet, landscape and step-editor layout and audio behavior are unchanged.
 
 Full-mix playback trims Noise by 24 dB and Drone by 18 dB after their synthesis and effects. New mixer faders still default to 0 dB. Starting playback on nP or dnP bypasses the new trims, including Opposed Orbit. Switching pages keeps the starting mode. Standalone WAVs are unchanged.
 

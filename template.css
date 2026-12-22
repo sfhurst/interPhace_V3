@@ -668,3 +668,34 @@ button[data-press-fill="three"] {
   padding-inline:1px; white-space:nowrap; font-size:clamp(9px,min(1.6vh,1.2vw),14px);
 }
 [data-columns="4"] #ui-shell[data-display-location^="aP-b1-"] #ui-grid button { font-size:clamp(8px,2.45vw,13px) }
+
+/* Small portrait phones: large, subdued readouts above the existing slider rails.
+   Keep the shared 44px control slots and every desktop rule unchanged. */
+@media (max-width: 480px) and (orientation: portrait) and (pointer: coarse) {
+  #ui-sliders > .slider-control {
+    --ui-slider-label-size: clamp(16px, 5.05vw, 22px);
+    --ui-slider-track-offset: -1px;
+    grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+    grid-template-rows: 25px minmax(0, 1fr);
+    justify-content: space-between;
+    column-gap: 10px;
+    row-gap: 0;
+  }
+
+  #ui-sliders > .slider-control > button {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--ui-control-color) 76%, var(--ui-page));
+  }
+
+  #ui-sliders > .slider-control > button:first-child {
+    color: color-mix(in srgb, var(--ui-control-color) 68%, var(--ui-page));
+  }
+}
